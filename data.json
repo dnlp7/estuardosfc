@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T06:25:22.830Z",
+  "generatedAt": "2026-11-30T02:27:00.455Z",
   "currentEra": "2026/27",
   "erasOrder": [
     "2010/11",
@@ -3570,7 +3570,7 @@
           "playerId": "P021",
           "dorsal": 20,
           "nombre": "Abraham",
-          "total": 101,
+          "total": 103,
           "byEra": {
             "2017": 1,
             "2018": 9,
@@ -3589,7 +3589,7 @@
             "2023/24": 8,
             "2024/25": 10,
             "2025/26": 2,
-            "2026/27": 2
+            "2026/27": 4
           }
         },
         {
@@ -3954,6 +3954,17 @@
           }
         },
         {
+          "playerId": "P036",
+          "dorsal": 5,
+          "nombre": "Alonso",
+          "total": 10,
+          "byEra": {
+            "2026": 0,
+            "2025/26": 3,
+            "2026/27": 7
+          }
+        },
+        {
           "playerId": "P016",
           "dorsal": 6,
           "nombre": "Lanuza",
@@ -3983,17 +3994,6 @@
             "2011/12": 2,
             "2012/13": 0,
             "2013/14": 0
-          }
-        },
-        {
-          "playerId": "P036",
-          "dorsal": 5,
-          "nombre": "Alonso",
-          "total": 9,
-          "byEra": {
-            "2026": 0,
-            "2025/26": 3,
-            "2026/27": 6
           }
         },
         {
@@ -4211,6 +4211,15 @@
           }
         },
         {
+          "playerId": "P070",
+          "dorsal": 8,
+          "nombre": "Beto",
+          "total": 3,
+          "byEra": {
+            "2026/27": 3
+          }
+        },
+        {
           "playerId": "P063",
           "dorsal": 9,
           "nombre": "Miguel",
@@ -4250,15 +4259,6 @@
             "2020": 0,
             "2022": 1,
             "2022/23": 2
-          }
-        },
-        {
-          "playerId": "P070",
-          "dorsal": 8,
-          "nombre": "Beto",
-          "total": 2,
-          "byEra": {
-            "2026/27": 2
           }
         },
         {
@@ -4690,7 +4690,7 @@
           "playerId": "P001",
           "dorsal": 7,
           "nombre": "Daniel",
-          "total": 11,
+          "total": 12,
           "byEra": {
             "2023": 2,
             "2024": 0,
@@ -4700,7 +4700,7 @@
             "2023/24": 2,
             "2024/25": 1,
             "2025/26": 0,
-            "2026/27": 1
+            "2026/27": 2
           }
         },
         {
@@ -4831,6 +4831,15 @@
           }
         },
         {
+          "playerId": "P070",
+          "dorsal": 8,
+          "nombre": "Beto",
+          "total": 1,
+          "byEra": {
+            "2026/27": 1
+          }
+        },
+        {
           "playerId": "P030",
           "dorsal": 11,
           "nombre": "Pavel",
@@ -4886,15 +4895,6 @@
           "total": 0,
           "byEra": {
             "2022/23": 0
-          }
-        },
-        {
-          "playerId": "P070",
-          "dorsal": 8,
-          "nombre": "Beto",
-          "total": 0,
-          "byEra": {
-            "2026/27": 0
           }
         },
         {
@@ -4957,7 +4957,7 @@
           "playerId": "P001",
           "dorsal": 7,
           "nombre": "Daniel",
-          "total": 663,
+          "total": 664,
           "byEra": {
             "2011": 25,
             "2012": 24,
@@ -4988,7 +4988,7 @@
             "2023/24": 26,
             "2024/25": 27,
             "2025/26": 20,
-            "2026/27": 19
+            "2026/27": 20
           }
         },
         {
@@ -5033,7 +5033,7 @@
           "playerId": "P010",
           "dorsal": 4,
           "nombre": "Mares",
-          "total": 439,
+          "total": 440,
           "byEra": {
             "2015": 21,
             "2016": 21,
@@ -5056,14 +5056,14 @@
             "2023/24": 25,
             "2024/25": 23,
             "2025/26": 20,
-            "2026/27": 18
+            "2026/27": 19
           }
         },
         {
           "playerId": "P011",
           "dorsal": 14,
           "nombre": "Eric",
-          "total": 379,
+          "total": 380,
           "byEra": {
             "2015": 26,
             "2016": 24,
@@ -5086,7 +5086,7 @@
             "2023/24": 24,
             "2024/25": 24,
             "2025/26": 18,
-            "2026/27": 18
+            "2026/27": 19
           }
         },
         {
@@ -5125,7 +5125,7 @@
           "playerId": "P013",
           "dorsal": 1,
           "nombre": "Charly",
-          "total": 312,
+          "total": 313,
           "byEra": {
             "2017": 13,
             "2018": 21,
@@ -5145,14 +5145,14 @@
             "2023/24": 20,
             "2024/25": 25,
             "2025/26": 19,
-            "2026/27": 18
+            "2026/27": 19
           }
         },
         {
           "playerId": "P021",
           "dorsal": 20,
           "nombre": "Abraham",
-          "total": 309,
+          "total": 310,
           "byEra": {
             "2017": 3,
             "2018": 22,
@@ -5171,14 +5171,14 @@
             "2023/24": 21,
             "2024/25": 24,
             "2025/26": 20,
-            "2026/27": 18
+            "2026/27": 19
           }
         },
         {
           "playerId": "P014",
           "dorsal": 10,
           "nombre": "Paco",
-          "total": 291,
+          "total": 292,
           "byEra": {
             "2017": 16,
             "2018": 20,
@@ -5198,7 +5198,7 @@
             "2023/24": 23,
             "2024/25": 18,
             "2025/26": 15,
-            "2026/27": 13
+            "2026/27": 14
           }
         },
         {
@@ -5233,7 +5233,7 @@
           "playerId": "P012",
           "dorsal": 12,
           "nombre": "Chente",
-          "total": 232,
+          "total": 233,
           "byEra": {
             "2016": 1,
             "2017": 11,
@@ -5254,14 +5254,14 @@
             "2023/24": 0,
             "2024/25": 15,
             "2025/26": 18,
-            "2026/27": 14
+            "2026/27": 15
           }
         },
         {
           "playerId": "P031",
           "dorsal": 11,
           "nombre": "Ramiro",
-          "total": 208,
+          "total": 209,
           "byEra": {
             "2021": 2,
             "2022": 24,
@@ -5274,7 +5274,7 @@
             "2023/24": 25,
             "2024/25": 20,
             "2025/26": 16,
-            "2026/27": 18
+            "2026/27": 19
           }
         },
         {
@@ -5302,7 +5302,7 @@
           "playerId": "P022",
           "dorsal": 28,
           "nombre": "Mane",
-          "total": 202,
+          "total": 203,
           "byEra": {
             "2017": 11,
             "2018": 9,
@@ -5321,7 +5321,7 @@
             "2023/24": 25,
             "2024/25": 3,
             "2025/26": 2,
-            "2026/27": 1
+            "2026/27": 2
           }
         },
         {
@@ -5351,7 +5351,7 @@
           "playerId": "P015",
           "dorsal": 27,
           "nombre": "Chuy",
-          "total": 136,
+          "total": 137,
           "byEra": {
             "2017": 10,
             "2018": 1,
@@ -5364,7 +5364,7 @@
             "2023/24": 17,
             "2024/25": 22,
             "2025/26": 18,
-            "2026/27": 8
+            "2026/27": 9
           }
         },
         {
@@ -5426,7 +5426,7 @@
           "playerId": "P016",
           "dorsal": 6,
           "nombre": "Lanuza",
-          "total": 89,
+          "total": 90,
           "byEra": {
             "2017": 4,
             "2024": 14,
@@ -5435,7 +5435,7 @@
             "2016/17": 5,
             "2024/25": 19,
             "2025/26": 13,
-            "2026/27": 11
+            "2026/27": 12
           }
         },
         {
@@ -5630,11 +5630,11 @@
           "playerId": "P036",
           "dorsal": 5,
           "nombre": "Alonso",
-          "total": 25,
+          "total": 26,
           "byEra": {
             "2026": 2,
             "2025/26": 4,
-            "2026/27": 19
+            "2026/27": 20
           }
         },
         {
@@ -5899,6 +5899,15 @@
           }
         },
         {
+          "playerId": "P070",
+          "dorsal": 8,
+          "nombre": "Beto",
+          "total": 7,
+          "byEra": {
+            "2026/27": 7
+          }
+        },
+        {
           "playerId": "P061",
           "dorsal": 22,
           "nombre": "Daniel",
@@ -5915,15 +5924,6 @@
           "total": 6,
           "byEra": {
             "2018": 6
-          }
-        },
-        {
-          "playerId": "P070",
-          "dorsal": 8,
-          "nombre": "Beto",
-          "total": 6,
-          "byEra": {
-            "2026/27": 6
           }
         },
         {
@@ -6057,7 +6057,7 @@
           "playerId": "P021",
           "dorsal": 20,
           "nombre": "Abraham",
-          "total": 277,
+          "total": 278,
           "byEra": {
             "2018": 20,
             "2019": 23,
@@ -6075,14 +6075,14 @@
             "2023/24": 19,
             "2024/25": 20,
             "2025/26": 17,
-            "2026/27": 18
+            "2026/27": 19
           }
         },
         {
           "playerId": "P013",
           "dorsal": 1,
           "nombre": "Charly",
-          "total": 245,
+          "total": 246,
           "byEra": {
             "2018": 21,
             "2019": 22,
@@ -6100,14 +6100,14 @@
             "2023/24": 15,
             "2024/25": 21,
             "2025/26": 18,
-            "2026/27": 17
+            "2026/27": 18
           }
         },
         {
           "playerId": "P014",
           "dorsal": 10,
           "nombre": "Paco",
-          "total": 218,
+          "total": 219,
           "byEra": {
             "2018": 17,
             "2019": 13,
@@ -6125,14 +6125,14 @@
             "2023/24": 15,
             "2024/25": 11,
             "2025/26": 13,
-            "2026/27": 10
+            "2026/27": 11
           }
         },
         {
           "playerId": "P010",
           "dorsal": 4,
           "nombre": "Mares",
-          "total": 175,
+          "total": 176,
           "byEra": {
             "2018": 15,
             "2019": 14,
@@ -6150,7 +6150,7 @@
             "2023/24": 7,
             "2024/25": 5,
             "2025/26": 16,
-            "2026/27": 13
+            "2026/27": 14
           }
         },
         {
@@ -6182,7 +6182,7 @@
           "playerId": "P031",
           "dorsal": 11,
           "nombre": "Ramiro",
-          "total": 169,
+          "total": 170,
           "byEra": {
             "2021": 1,
             "2022": 21,
@@ -6195,7 +6195,7 @@
             "2023/24": 20,
             "2024/25": 15,
             "2025/26": 12,
-            "2026/27": 17
+            "2026/27": 18
           }
         },
         {
@@ -6322,7 +6322,7 @@
           "playerId": "P015",
           "dorsal": 27,
           "nombre": "Chuy",
-          "total": 95,
+          "total": 96,
           "byEra": {
             "2018": 0,
             "2023": 1,
@@ -6333,7 +6333,7 @@
             "2023/24": 13,
             "2024/25": 16,
             "2025/26": 16,
-            "2026/27": 4
+            "2026/27": 5
           }
         },
         {
@@ -6463,11 +6463,11 @@
           "playerId": "P036",
           "dorsal": 5,
           "nombre": "Alonso",
-          "total": 20,
+          "total": 21,
           "byEra": {
             "2026": 0,
             "2025/26": 2,
-            "2026/27": 18
+            "2026/27": 19
           }
         },
         {
@@ -7967,28 +7967,88 @@
             }
           ]
         }
+      },
+      {
+        "jornada": "J21",
+        "cancha": 2,
+        "fecha": "2026-11-29",
+        "hora": "8:30",
+        "resultado": "g",
+        "gf": 4,
+        "gc": 0,
+        "penales": null,
+        "puntos": 3,
+        "rival": "LEGACY",
+        "rivalBg": "#e2d8ce",
+        "rivalText": "#000000",
+        "lineup": {
+          "formacion": "2-3-1",
+          "jugadores": [
+            {
+              "slot": "POR",
+              "posicion": "POR",
+              "nombre": "Charly",
+              "playerId": "P013",
+              "capitan": false
+            },
+            {
+              "slot": "DEF I",
+              "posicion": "DEF",
+              "nombre": "Mares",
+              "playerId": "P010",
+              "capitan": false
+            },
+            {
+              "slot": "DEF D",
+              "posicion": "DEF",
+              "nombre": "Abraham",
+              "playerId": "P021",
+              "capitan": true
+            },
+            {
+              "slot": "MED I",
+              "posicion": "MED",
+              "nombre": "Ramiro",
+              "playerId": "P031",
+              "capitan": false
+            },
+            {
+              "slot": "MED C",
+              "posicion": "MED",
+              "nombre": "Chuy",
+              "playerId": "P015",
+              "capitan": false
+            },
+            {
+              "slot": "MED D",
+              "posicion": "MED",
+              "nombre": "Alonso",
+              "playerId": "P036",
+              "capitan": false
+            },
+            {
+              "slot": "DEL",
+              "posicion": "DEL",
+              "nombre": "Paco",
+              "playerId": "P014",
+              "capitan": false
+            }
+          ]
+        }
       }
     ],
     "standings": {
-      "pj": 19,
-      "pg": 5,
+      "pj": 20,
+      "pg": 6,
       "pe": 3,
       "pp": 11,
       "rd": 0,
-      "gf": 44,
+      "gf": 48,
       "gc": 70,
-      "dif": -26,
-      "pts": 19
+      "dif": -22,
+      "pts": 22
     },
-    "proximo": {
-      "jornada": "J21",
-      "cancha": 2,
-      "fecha": "2026-11-29",
-      "hora": "8:30",
-      "rival": "LEGACY",
-      "rivalBg": "#262626",
-      "rivalText": "#ffffff"
-    }
+    "proximo": null
   },
   "detail": {
     "era": "2026/27",
@@ -8088,6 +8148,11 @@
           "partido": "J20 BLB",
           "resultado": "e",
           "pkWin": false
+        },
+        {
+          "partido": "J21 LEG",
+          "resultado": "g",
+          "pkWin": false
         }
       ],
       "players": [
@@ -8116,7 +8181,8 @@
             null,
             2,
             null,
-            1
+            1,
+            null
           ]
         },
         {
@@ -8144,14 +8210,15 @@
             2,
             null,
             null,
-            1
+            1,
+            null
           ]
         },
         {
           "playerId": "P036",
           "dorsal": 5,
           "nombre": "Alonso",
-          "total": 6,
+          "total": 7,
           "isUtility": false,
           "byMatch": [
             null,
@@ -8172,6 +8239,65 @@
             1,
             null,
             null,
+            1,
+            1
+          ]
+        },
+        {
+          "playerId": "P021",
+          "dorsal": 20,
+          "nombre": "Abraham",
+          "total": 4,
+          "isUtility": false,
+          "byMatch": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            2
+          ]
+        },
+        {
+          "playerId": "P070",
+          "dorsal": 8,
+          "nombre": "Beto",
+          "total": 3,
+          "isUtility": false,
+          "byMatch": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            null,
+            null,
+            null,
+            null,
+            null,
             1
           ]
         },
@@ -8187,6 +8313,7 @@
             1,
             null,
             1,
+            null,
             null,
             null,
             null,
@@ -8228,33 +8355,6 @@
             null,
             null,
             1,
-            null
-          ]
-        },
-        {
-          "playerId": "P070",
-          "dorsal": 8,
-          "nombre": "Beto",
-          "total": 2,
-          "isUtility": false,
-          "byMatch": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            1,
-            1,
-            null,
-            null,
-            null,
             null,
             null
           ]
@@ -8282,33 +8382,6 @@
             null,
             null,
             1,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "playerId": "P021",
-          "dorsal": 20,
-          "nombre": "Abraham",
-          "total": 2,
-          "isUtility": false,
-          "byMatch": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            2,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
             null,
             null,
             null,
@@ -8340,6 +8413,7 @@
             null,
             null,
             null,
+            null,
             null
           ]
         },
@@ -8352,6 +8426,7 @@
           "byMatch": [
             null,
             2,
+            null,
             null,
             null,
             null,
@@ -8396,6 +8471,7 @@
             null,
             null,
             null,
+            null,
             null
           ]
         },
@@ -8424,6 +8500,7 @@
             null,
             null,
             null,
+            null,
             null
           ]
         },
@@ -8434,6 +8511,7 @@
           "total": 0,
           "isUtility": false,
           "byMatch": [
+            null,
             null,
             null,
             null,
@@ -8480,6 +8558,7 @@
             null,
             null,
             null,
+            null,
             null
           ]
         },
@@ -8490,6 +8569,7 @@
           "total": 0,
           "isUtility": false,
           "byMatch": [
+            null,
             null,
             null,
             null,
@@ -8536,6 +8616,7 @@
             null,
             null,
             null,
+            null,
             null
           ]
         },
@@ -8546,6 +8627,7 @@
           "total": 0,
           "isUtility": true,
           "byMatch": [
+            null,
             null,
             null,
             null,
@@ -8581,6 +8663,7 @@
             null,
             null,
             1,
+            null,
             null,
             null,
             null,
@@ -8693,6 +8776,11 @@
           "partido": "J20 BLB",
           "resultado": "e",
           "pkWin": false
+        },
+        {
+          "partido": "J21 LEG",
+          "resultado": "g",
+          "pkWin": false
         }
       ],
       "players": [
@@ -8721,7 +8809,8 @@
             1,
             null,
             null,
-            1
+            1,
+            null
           ]
         },
         {
@@ -8749,6 +8838,7 @@
             1,
             null,
             1,
+            null,
             null
           ]
         },
@@ -8775,6 +8865,7 @@
             1,
             null,
             1,
+            null,
             null,
             null,
             null
@@ -8805,7 +8896,37 @@
             null,
             2,
             null,
+            null,
             null
+          ]
+        },
+        {
+          "playerId": "P001",
+          "dorsal": 7,
+          "nombre": "Daniel",
+          "total": 2,
+          "isUtility": false,
+          "byMatch": [
+            null,
+            null,
+            null,
+            1,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            1
           ]
         },
         {
@@ -8833,7 +8954,8 @@
             null,
             null,
             null,
-            1
+            1,
+            null
           ]
         },
         {
@@ -8861,7 +8983,8 @@
             null,
             null,
             null,
-            1
+            1,
+            null
           ]
         },
         {
@@ -8889,6 +9012,7 @@
             null,
             null,
             null,
+            null,
             null
           ]
         },
@@ -8903,6 +9027,7 @@
             null,
             null,
             1,
+            null,
             null,
             null,
             null,
@@ -8945,20 +9070,20 @@
             null,
             null,
             null,
+            null,
             null
           ]
         },
         {
-          "playerId": "P001",
-          "dorsal": 7,
-          "nombre": "Daniel",
+          "playerId": "P070",
+          "dorsal": 8,
+          "nombre": "Beto",
           "total": 1,
           "isUtility": false,
           "byMatch": [
             null,
             null,
             null,
-            1,
             null,
             null,
             null,
@@ -8973,7 +9098,9 @@
             null,
             null,
             null,
-            null
+            null,
+            null,
+            1
           ]
         },
         {
@@ -8986,6 +9113,7 @@
             null,
             null,
             1,
+            null,
             null,
             null,
             null,
@@ -9029,6 +9157,7 @@
             null,
             null,
             null,
+            null,
             null
           ]
         },
@@ -9040,33 +9169,6 @@
           "isUtility": false,
           "byMatch": [
             null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "playerId": "P070",
-          "dorsal": 8,
-          "nombre": "Beto",
-          "total": 0,
-          "isUtility": false,
-          "byMatch": [
             null,
             null,
             null,
@@ -9113,6 +9215,7 @@
             null,
             null,
             null,
+            null,
             null
           ]
         },
@@ -9123,6 +9226,7 @@
           "total": 0,
           "isUtility": false,
           "byMatch": [
+            null,
             null,
             null,
             null,
@@ -9242,6 +9346,11 @@
           "partido": "J20 BLB",
           "resultado": "e",
           "pkWin": false
+        },
+        {
+          "partido": "J21 LEG",
+          "resultado": "g",
+          "pkWin": false
         }
       ],
       "players": [
@@ -9249,9 +9358,10 @@
           "playerId": "P036",
           "dorsal": 5,
           "nombre": "Alonso",
-          "total": 19,
+          "total": 20,
           "isUtility": false,
           "byMatch": [
+            "x",
             "x",
             "x",
             "x",
@@ -9277,9 +9387,10 @@
           "playerId": "P001",
           "dorsal": 7,
           "nombre": "Daniel",
-          "total": 19,
+          "total": 20,
           "isUtility": false,
           "byMatch": [
+            "x",
             "x",
             "x",
             "x",
@@ -9305,7 +9416,7 @@
           "playerId": "P013",
           "dorsal": 1,
           "nombre": "Charly",
-          "total": 18,
+          "total": 19,
           "isUtility": false,
           "byMatch": [
             "x",
@@ -9314,6 +9425,7 @@
             "x",
             "x",
             null,
+            "x",
             "x",
             "x",
             "x",
@@ -9333,7 +9445,7 @@
           "playerId": "P010",
           "dorsal": 4,
           "nombre": "Mares",
-          "total": 18,
+          "total": 19,
           "isUtility": false,
           "byMatch": [
             "x",
@@ -9353,6 +9465,7 @@
             "x",
             "x",
             null,
+            "x",
             "x",
             "x"
           ]
@@ -9361,10 +9474,11 @@
           "playerId": "P031",
           "dorsal": 11,
           "nombre": "Ramiro",
-          "total": 18,
+          "total": 19,
           "isUtility": false,
           "byMatch": [
             null,
+            "x",
             "x",
             "x",
             "x",
@@ -9389,7 +9503,7 @@
           "playerId": "P011",
           "dorsal": 14,
           "nombre": "Eric",
-          "total": 18,
+          "total": 19,
           "isUtility": false,
           "byMatch": [
             "x",
@@ -9410,6 +9524,7 @@
             "x",
             "x",
             "x",
+            "x",
             "x"
           ]
         },
@@ -9417,7 +9532,7 @@
           "playerId": "P021",
           "dorsal": 20,
           "nombre": "Abraham",
-          "total": 18,
+          "total": 19,
           "isUtility": false,
           "byMatch": [
             "x",
@@ -9438,7 +9553,8 @@
             "x",
             "x",
             "x",
-            null
+            null,
+            "x"
           ]
         },
         {
@@ -9465,6 +9581,36 @@
             "x",
             "x",
             "x",
+            "x",
+            "x",
+            null
+          ]
+        },
+        {
+          "playerId": "P012",
+          "dorsal": 12,
+          "nombre": "Chente",
+          "total": 15,
+          "isUtility": false,
+          "byMatch": [
+            "x",
+            "x",
+            null,
+            "x",
+            null,
+            null,
+            "x",
+            "x",
+            "x",
+            "x",
+            "x",
+            null,
+            "x",
+            "x",
+            "x",
+            "x",
+            "x",
+            null,
             "x",
             "x"
           ]
@@ -9494,42 +9640,15 @@
             null,
             "x",
             "x",
-            "x"
-          ]
-        },
-        {
-          "playerId": "P012",
-          "dorsal": 12,
-          "nombre": "Chente",
-          "total": 14,
-          "isUtility": false,
-          "byMatch": [
             "x",
-            "x",
-            null,
-            "x",
-            null,
-            null,
-            "x",
-            "x",
-            "x",
-            "x",
-            "x",
-            null,
-            "x",
-            "x",
-            "x",
-            "x",
-            "x",
-            null,
-            "x"
+            null
           ]
         },
         {
           "playerId": "P014",
           "dorsal": 10,
           "nombre": "Paco",
-          "total": 13,
+          "total": 14,
           "isUtility": false,
           "byMatch": [
             null,
@@ -9550,6 +9669,7 @@
             "x",
             null,
             null,
+            "x",
             "x"
           ]
         },
@@ -9557,7 +9677,7 @@
           "playerId": "P016",
           "dorsal": 6,
           "nombre": "Lanuza",
-          "total": 11,
+          "total": 12,
           "isUtility": false,
           "byMatch": [
             "x",
@@ -9578,6 +9698,7 @@
             "x",
             "x",
             null,
+            "x",
             "x"
           ]
         },
@@ -9585,7 +9706,7 @@
           "playerId": "P015",
           "dorsal": 27,
           "nombre": "Chuy",
-          "total": 8,
+          "total": 9,
           "isUtility": false,
           "byMatch": [
             null,
@@ -9605,6 +9726,7 @@
             "x",
             null,
             null,
+            "x",
             "x",
             "x"
           ]
@@ -9634,6 +9756,7 @@
             null,
             null,
             null,
+            null,
             null
           ]
         },
@@ -9641,7 +9764,7 @@
           "playerId": "P070",
           "dorsal": 8,
           "nombre": "Beto",
-          "total": 6,
+          "total": 7,
           "isUtility": false,
           "byMatch": [
             null,
@@ -9660,6 +9783,7 @@
             "x",
             "x",
             null,
+            "x",
             "x",
             "x",
             "x"
@@ -9669,7 +9793,7 @@
           "playerId": "P022",
           "dorsal": 28,
           "nombre": "Mane",
-          "total": 1,
+          "total": 2,
           "isUtility": false,
           "byMatch": [
             null,
@@ -9690,7 +9814,8 @@
             null,
             null,
             null,
-            null
+            null,
+            "x"
           ]
         }
       ]
@@ -9791,6 +9916,11 @@
           "partido": "J20 BLB",
           "resultado": "e",
           "pkWin": false
+        },
+        {
+          "partido": "J21 LEG",
+          "resultado": "g",
+          "pkWin": false
         }
       ],
       "players": [
@@ -9798,7 +9928,7 @@
           "playerId": "P036",
           "dorsal": 5,
           "nombre": "Alonso",
-          "total": 18,
+          "total": 19,
           "isUtility": false,
           "byMatch": [
             "MED",
@@ -9813,6 +9943,7 @@
             "MED",
             "MED",
             "SUP",
+            "MED",
             "MED",
             "MED",
             "MED",
@@ -9826,7 +9957,7 @@
           "playerId": "P021",
           "dorsal": 20,
           "nombre": "Abraham",
-          "total": 18,
+          "total": 19,
           "isUtility": false,
           "byMatch": [
             "MED",
@@ -9847,14 +9978,15 @@
             "DEF",
             "DEF",
             "DEF",
-            null
+            null,
+            "DEF"
           ]
         },
         {
           "playerId": "P013",
           "dorsal": 1,
           "nombre": "Charly",
-          "total": 17,
+          "total": 18,
           "isUtility": false,
           "byMatch": [
             "POR",
@@ -9865,6 +9997,7 @@
             null,
             "POR",
             "SUP",
+            "POR",
             "POR",
             "POR",
             "POR",
@@ -9882,7 +10015,7 @@
           "playerId": "P031",
           "dorsal": 11,
           "nombre": "Ramiro",
-          "total": 17,
+          "total": 18,
           "isUtility": false,
           "byMatch": [
             null,
@@ -9891,6 +10024,7 @@
             "MED",
             "MED",
             "DEF",
+            "MED",
             "MED",
             "MED",
             "MED",
@@ -9910,7 +10044,7 @@
           "playerId": "P010",
           "dorsal": 4,
           "nombre": "Mares",
-          "total": 13,
+          "total": 14,
           "isUtility": false,
           "byMatch": [
             "DEF",
@@ -9931,7 +10065,37 @@
             "DEF",
             null,
             "DEF",
-            "SUP"
+            "SUP",
+            "DEF"
+          ]
+        },
+        {
+          "playerId": "P014",
+          "dorsal": 10,
+          "nombre": "Paco",
+          "total": 11,
+          "isUtility": false,
+          "byMatch": [
+            null,
+            null,
+            null,
+            null,
+            "SUP",
+            "SUP",
+            "DEL",
+            "DEL",
+            "DEL",
+            "DEL",
+            "DEL",
+            "MED",
+            "DEL",
+            "DEL",
+            "SUP",
+            "DEL",
+            null,
+            null,
+            "DEL",
+            "DEL"
           ]
         },
         {
@@ -9959,35 +10123,8 @@
             "MED",
             "DEF",
             null,
-            "DEF"
-          ]
-        },
-        {
-          "playerId": "P014",
-          "dorsal": 10,
-          "nombre": "Paco",
-          "total": 10,
-          "isUtility": false,
-          "byMatch": [
-            null,
-            null,
-            null,
-            null,
-            "SUP",
-            "SUP",
-            "DEL",
-            "DEL",
-            "DEL",
-            "DEL",
-            "DEL",
-            "MED",
-            "DEL",
-            "DEL",
-            "SUP",
-            "DEL",
-            null,
-            null,
-            "DEL"
+            "DEF",
+            "SUP"
           ]
         },
         {
@@ -10015,7 +10152,8 @@
             "SUP",
             "DEL",
             "DEL",
-            "SUP"
+            "SUP",
+            null
           ]
         },
         {
@@ -10043,7 +10181,37 @@
             null,
             "SUP",
             "SUP",
-            "SUP"
+            "SUP",
+            null
+          ]
+        },
+        {
+          "playerId": "P015",
+          "dorsal": 27,
+          "nombre": "Chuy",
+          "total": 5,
+          "isUtility": false,
+          "byMatch": [
+            null,
+            "MED",
+            null,
+            "MED",
+            "MED",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "SUP",
+            "SUP",
+            null,
+            "SUP",
+            null,
+            null,
+            "SUP",
+            "MED",
+            "MED"
           ]
         },
         {
@@ -10071,35 +10239,8 @@
             null,
             "MED",
             "MED",
-            "DEF"
-          ]
-        },
-        {
-          "playerId": "P015",
-          "dorsal": 27,
-          "nombre": "Chuy",
-          "total": 4,
-          "isUtility": false,
-          "byMatch": [
-            null,
-            "MED",
-            null,
-            "MED",
-            "MED",
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            "SUP",
-            "SUP",
-            null,
-            "SUP",
-            null,
-            null,
-            "SUP",
-            "MED"
+            "DEF",
+            "SUP"
           ]
         },
         {
@@ -10123,6 +10264,7 @@
             "DEF",
             "SUP",
             "DEF",
+            "SUP",
             "SUP",
             "SUP",
             "SUP",
@@ -10155,6 +10297,7 @@
             null,
             null,
             null,
+            null,
             null
           ]
         },
@@ -10171,6 +10314,7 @@
             "SUP",
             "SUP",
             "DEF",
+            "SUP",
             "SUP",
             "SUP",
             "SUP",
@@ -10211,6 +10355,7 @@
             "SUP",
             "SUP",
             null,
+            "SUP",
             "SUP"
           ]
         },
@@ -10239,7 +10384,8 @@
             null,
             null,
             null,
-            null
+            null,
+            "SUP"
           ]
         }
       ]
