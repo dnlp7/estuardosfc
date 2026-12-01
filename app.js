@@ -543,9 +543,15 @@
     })
     .catch(function (err) {
       hideLoadingOverlay_();
-      document.querySelector('main').innerHTML =
-        '<p style="color:#f87171;padding:2rem;text-align:center;">No se pudo cargar data.json (' +
-        err.message + '). ¿El archivo ya existe en el repo?</p>';
+      // Visitor-facing message; the technical detail stays in the console.
+      var main = document.querySelector('main');
+      main.innerHTML =
+        '<div style="padding:2rem 1rem;text-align:center;">' +
+        '<p style="margin:0 0 1rem;">No pudimos cargar los datos. Revisa tu conexión e inténtalo de nuevo.</p>' +
+        '<button type="button" id="reintentar-btn" class="tab-btn" style="background:var(--black);border:2px solid var(--accent-light);">Reintentar</button>' +
+        '</div>';
+      var reintentar = document.getElementById('reintentar-btn');
+      if (reintentar) reintentar.addEventListener('click', function () { location.reload(); });
       console.error(err);
     });
 
