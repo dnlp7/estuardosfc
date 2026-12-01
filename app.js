@@ -1,6 +1,7 @@
 (function () {
   var DATA_URL = 'data.json';
   var TARJETAS_URL = 'tarjetas.json';
+  var ICONOS_URL = 'iconos.json';
   var HISTORY_DETAIL_URL = 'data-history-detail.json';
   // Stage 11 match media: written by scripts/media_match.py and committed
   // with the site (NOT part of the nightly export, unlike the two above).
@@ -340,7 +341,12 @@
   }
   function jugadorIconoHtml_(playerId) {
     if (!playerId) return '';
-    return '<img class="jugador-icono" src="' + ICONOS_JUGADORES_DIR_ + esc(playerId) + '.png" alt="" loading="lazy" ' +
+    // iconos.json (built by build-iconos.ps1 at deploy time) lists the players that have an icon file,
+    // so everyone else goes straight to default.png instead of a request that 404s. If the manifest is
+    // missing (state.iconos null) every player is tried and onerror falls back, as before.
+    var ic = state.iconos;
+    var archivo = (!ic || ic.indexOf(playerId) !== -1) ? esc(playerId) : 'default';
+    return '<img class="jugador-icono" src="' + ICONOS_JUGADORES_DIR_ + archivo + '.png" alt="" loading="lazy" ' +
       'onerror="this.onerror=null;this.src=\'' + ICONOS_JUGADORES_DIR_ + 'default.png\'">';
   }
 
@@ -513,13 +519,22 @@
     .then(function (r) { return r.ok ? r.json() : {}; })
     .catch(function () { return {}; });
 
+  // iconos.json: players that have an icon file (build-iconos.ps1). Fails open to null.
+  var iconosPromise_ = fetch(ICONOS_URL)
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .catch(function () { return null; });
+
   fetch(DATA_URL)
     .then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     })
     .then(function (data) {
-      return tarjetasPromise_.then(function (t) { data.tarjetas = t; return data; });
+      return Promise.all([tarjetasPromise_, iconosPromise_]).then(function (r) {
+        data.tarjetas = r[0];
+        state.iconos = Array.isArray(r[1]) ? r[1] : null;
+        return data;
+      });
     })
     .then(function (data) {
       state.data = data;

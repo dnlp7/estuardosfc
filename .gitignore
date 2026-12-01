@@ -1,4 +1,5 @@
 deploy.bat
 build-tarjetas.ps1
+build-iconos.ps1
 node_modules/
 jsconfig.json
