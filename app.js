@@ -2792,6 +2792,7 @@
         var m = matches.filter(function (mm) { return mm.jornada === jornada; })[0];
         if (!m) {
           content.innerHTML = '<p class="detail-message">Partido no encontrado.</p>';
+          document.title = 'Estuardos FC \u2014 Partido no encontrado';
           return;
         }
         document.title = 'Estuardos FC — ' + formatEraLabel_(era) + ' ' + jornada + ' vs ' + rivalLabel_(m.rival);
@@ -3075,7 +3076,7 @@
     function add(k, v) { params.push(k + '=' + encodeURIComponent(v)); }
     var path;
     if (section === 'perfil') {
-      if (!state.perfilPlayerId) return 'jugadores/actual';
+      if (!state.perfilPlayerId) return state.perfilNoEncontrado ? 'jugador/' + encodeURIComponent(state.perfilNoEncontrado) : 'jugadores/actual';
       path = 'jugador/' + encodeURIComponent(state.perfilPlayerId);
       if (state.perfilStat !== 'BALANCE') add('stat', state.perfilStat);
       if (state.perfilGrafica !== 'GOL_AST') add('grafica', state.perfilGrafica);
@@ -3145,6 +3146,18 @@
     return false;
   }
 
+  /** #jugador/<id> with an id that does not exist: show a short message instead of silently
+   * keeping (or swapping in) another player's profile. The address is left as typed. */
+  function mostrarPerfilNoEncontrado_(playerId) {
+    state.perfilPlayerId = null;
+    state.perfilNombre = null;
+    state.perfilNoEncontrado = playerId;
+    document.getElementById('section-perfil').classList.add('no-encontrado');
+    document.getElementById('perfil-no-encontrado').hidden = false;
+    activateSection_('perfil');
+    document.title = 'Estuardos FC \u2014 Jugador no encontrado';
+  }
+
   /** Reads the hash and puts the whole UI into that state. Used on first
    * load (deep links / refresh) and on hashchange (back/forward, edited
    * URL). Everything it sets is idempotent, and it ends by canonicalizing
@@ -3156,8 +3169,12 @@
     if (!data) return;
 
     if (seg0 === 'partido' && r.segs.length >= 3) {
-      renderPartido_(r.segs[1], r.segs.slice(2).join('/'));
+      // The jornada is always the last segment; the era is everything before it, so a hand-typed
+      // #partido/2026/27/J21 (unescaped slash in the season) resolves like #partido/2026%2F27/J21.
+      renderPartido_(r.segs.slice(1, -1).join('/'), r.segs[r.segs.length - 1]);
       activateSection_('partido');
+    } else if (seg0 === 'jugador' && r.segs[1] && !(data.jugadores || {})[r.segs[1]]) {
+      mostrarPerfilNoEncontrado_(r.segs[1]);
     } else if (seg0 === 'jugador' && r.segs[1]) {
       renderPerfil(r.segs[1]);
       activateSection_('perfil');
@@ -3409,6 +3426,9 @@
     // selection over to someone whose GOL history looks completely
     // different, with no visual cue anything changed underneath them.
     state.perfilPlayerId = playerId;
+    state.perfilNoEncontrado = null;
+    document.getElementById('section-perfil').classList.remove('no-encontrado');
+    document.getElementById('perfil-no-encontrado').hidden = true;
     state.perfilNombre = nombre;
     state.perfilStat = 'BALANCE';
     state.perfilGrafica = 'GOL_AST';

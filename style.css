@@ -2262,3 +2262,6 @@ body[data-section="resultados"] .partido-nav-btn { border-color: var(--tema-acen
   body { overflow-x: clip; }
   .main-nav { position: sticky; top: 0; z-index: 50; }
 }
+
+/* Unknown player id (#jugador/<bad>): hide the normal profile blocks, show only the message. */
+#section-perfil.no-encontrado > :not(.perfil-volver):not(#perfil-no-encontrado) { display: none !important; }
