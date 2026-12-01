@@ -634,6 +634,7 @@
     precargarImagenesCancha_(data);
     setupTablaTooltips_();
     setupSections();
+    setupMenuMovil_();
     // Inicio is the site's default landing view — set here (not just in
     // index.html's static markup) so it's driven by the same single
     // function every other section switch uses, rather than two places
@@ -2315,6 +2316,30 @@
         syncHash_();
       });
     });
+  }
+
+  /** Phones: the "Menú" button opens/closes the section list (see .menu-toggle / .nav-links in
+   * style.css). Closes on picking a section, tapping outside, Escape, or any hash change. On desktop the
+   * button is hidden and the links are always visible, so this does nothing there. */
+  function setupMenuMovil_() {
+    var nav = document.getElementById('main-nav');
+    var btn = document.getElementById('menu-toggle');
+    if (!nav || !btn) return;
+    function set(open) {
+      nav.classList.toggle('abierto', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function () { set(!nav.classList.contains('abierto')); });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('.nav-links a')) set(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (!nav.contains(e.target)) set(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') set(false);
+    });
+    window.addEventListener('hashchange', function () { set(false); });
   }
 
   // ---------------- Perfil (player profile page) ----------------

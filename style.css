@@ -213,6 +213,7 @@ thead th, table th {
   padding: 1rem;
 }
 .main-nav { background: var(--black); }
+.menu-toggle { display: none; }
 .sub-nav { background: transparent; }
 .tab-btn {
   border: 2px solid transparent;
@@ -2265,3 +2266,46 @@ body[data-section="resultados"] .partido-nav-btn { border-color: var(--tema-acen
 
 /* Unknown player id (#jugador/<bad>): hide the normal profile blocks, show only the message. */
 #section-perfil.no-encontrado > :not(.perfil-volver):not(#perfil-no-encontrado) { display: none !important; }
+
+/* Phones: the main menu is the home icon + a "Menu" button that opens the five sections as a list
+   (six items never fit in one row, so Historia/Viajes were cut off or invisible).
+   At the END of the file on purpose (see the mobile note above). Desktop untouched. */
+.nav-links { display: contents; }
+@media (max-width: 640px) {
+  .main-nav { overflow: visible; justify-content: flex-start; }
+  .main-nav.tabs { gap: 0.5rem; padding: 0.5rem 0.75rem; }
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
+    background: var(--black);
+    color: var(--white);
+    border: 2px solid var(--grey-header);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+  }
+  .main-nav.abierto .menu-toggle { border-color: var(--accent-light); }
+  .nav-links { display: none; }
+  .main-nav.abierto .nav-links {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--black);
+    border-top: 1px solid var(--grey-header);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+  }
+  .main-nav .nav-links .main-tab-btn {
+    border: 0;
+    border-bottom: 1px solid var(--grey-header);
+    border-radius: 0;
+    padding: 0.95rem 1rem;
+    font-size: 1.05rem;
+    text-align: left;
+  }
+  .main-nav .nav-links .main-tab-btn::after { display: none; }
+}
