@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T06:23:18.846Z",
+  "generatedAt": "2026-12-01T04:26:45.401Z",
   "currentEra": "2026/27",
   "erasOrder": [
     "2010/11",
@@ -8048,7 +8048,15 @@
       "dif": -22,
       "pts": 22
     },
-    "proximo": null
+    "proximo": {
+      "jornada": "J22",
+      "cancha": 1,
+      "fecha": "2026-12-06",
+      "hora": "11:30",
+      "rival": "REAL MANDIL",
+      "rivalBg": "#262626",
+      "rivalText": "#ffffff"
+    }
   },
   "detail": {
     "era": "2026/27",
