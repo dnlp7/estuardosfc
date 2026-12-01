@@ -3150,6 +3150,31 @@
     }
    ],
    "version": 1795740978
+  },
+  {
+   "era": "2026/27",
+   "jornada": "J21",
+   "date": "2026-11-29",
+   "folder": "2026-27_J21_2026-11-29",
+   "photos": 25,
+   "videos": [
+    {
+     "id": "YgU_e7MFs5g",
+     "title": "ATS2 J21 Estuardos vs Legacy T1",
+     "duration": 1110
+    },
+    {
+     "id": "pYYQ-he-feQ",
+     "title": "ATS2 J21 Estuardos vs Legacy T2",
+     "duration": 1229
+    },
+    {
+     "id": "sX16NZJX5xk",
+     "title": "ATS2 J21 Estuardos vs Legacy V2",
+     "duration": 1624
+    }
+   ],
+   "version": 1796098591
   }
  ]
 }
