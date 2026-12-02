@@ -2340,3 +2340,23 @@ body[data-section="resultados"] .partido-nav-btn { border-color: var(--tema-acen
     color: var(--muted-alt);
   }
 }
+
+/* Resultados: sort control ("Fecha" + an arrow pointing the way it is sorted). Deliberately flat and set apart on the
+   right of the view buttons, so it does not read as a third view. */
+.orden-btn {
+  margin-left: auto;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: none;
+  border: 0;
+  padding: 0.5rem 0.25rem;
+  color: var(--muted-alt);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.orden-btn:hover, .orden-btn:focus-visible { color: var(--white); }
+.orden-btn[data-dir="desc"] .orden-flecha { transform: rotate(180deg); }

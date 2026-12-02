@@ -4180,8 +4180,11 @@
     var ordenBtn = document.getElementById('orden-recientes-btn');
     if (ordenBtn) {
       ordenBtn.hidden = state.teamView !== 'resultados';
-      ordenBtn.classList.toggle('active', state.teamRecientes);
-      ordenBtn.setAttribute('aria-pressed', state.teamRecientes ? 'true' : 'false');
+      // The arrow points the way the list is sorted: up = oldest first, down = newest first.
+      var etiquetaOrden = 'Ordenar por fecha: ' + (state.teamRecientes ? 'más recientes primero' : 'más antiguos primero');
+      ordenBtn.dataset.dir = state.teamRecientes ? 'desc' : 'asc';
+      ordenBtn.setAttribute('aria-label', etiquetaOrden);
+      ordenBtn.title = etiquetaOrden;
     }
     document.getElementById('matches-wrap').hidden = state.teamView !== 'resultados';
     document.getElementById('alineaciones-wrap').hidden = state.teamView !== 'alineaciones';
