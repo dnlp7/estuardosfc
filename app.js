@@ -41,6 +41,7 @@
     teamEra: '',             // Resultados page's season dropdown (set to the current era in populateTeamEraFilter) — independent of "era" above (Individuales)
     teamView: 'resultados',
     teamRecientes: false,     // Resultados list newest-first ("Más recientes primero" toggle; #resultados?orden=recientes)
+    balanceSort: null,        // BALANCE view: which stat column (GOL/AST/PA/PI) the table is sorted by, high to low; null = default order (current players first, then by name)
     temporadaActual: null,    // season object last drawn by renderTemporadaSeason_, so the toggle can redraw without refetching
     teamEraHasTxJ: true,  // Equipo tab's Resultados/Alineaciones toggle (Stage 7) — independent of teamEra
     search: '',
@@ -4628,6 +4629,24 @@
       });
     });
 
+    // BALANCE column headers: click / Enter / Space sorts by that stat (the header row is rebuilt on every render, so delegate).
+    var balanceHead = document.querySelector('#leaderboard-table thead');
+    function ordenarBalance_(e) {
+      var th = e.target.closest('th[data-sort]');
+      if (!th || state.stat !== 'BALANCE') return;
+      var stat = th.dataset.sort;
+      state.balanceSort = state.balanceSort === stat ? null : stat;
+      renderLeaderboard();
+      if (e.type === 'keydown') { // the header row was rebuilt: put keyboard focus back on the same column
+        var nuevo = document.querySelector('#leaderboard-table th[data-sort="' + stat + '"]');
+        if (nuevo) nuevo.focus();
+      }
+    }
+    balanceHead.addEventListener('click', ordenarBalance_);
+    balanceHead.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ordenarBalance_(e); }
+    });
+
     document.getElementById('player-search').addEventListener('input', function (e) {
       state.search = e.target.value.trim().toLowerCase();
       renderLeaderboard();
@@ -6046,7 +6065,12 @@
    * per-era values), but never the detail toggle (disabled whenever
    * BALANCE is active — see updateDetailToggleAvailability_). */
   function renderBalanceLeaderboard(data) {
-    setTableHead('<tr><th>Jugador</th><th>GOL</th><th>AST</th><th>PA</th><th>PI</th></tr>');
+    // The four stat headers are sort buttons (click: high to low; click again: back to the default order).
+    setTableHead('<tr><th>Jugador</th>' + STATS_ORDER.map(function (stat) {
+      var activa = state.balanceSort === stat;
+      return '<th class="sortable" data-sort="' + stat + '" tabindex="0" aria-sort="' + (activa ? 'descending' : 'none') +
+        '" title="Ordenar por ' + stat + ' (de mayor a menor)">' + stat + '</th>';
+    }).join('') + '</tr>');
 
     // Union of every player appearing in ANY of the 4 stat blocks — GOL
     // alone isn't guaranteed exhaustive (e.g. a player who only ever
@@ -6083,6 +6107,16 @@
       if (a.activo !== b.activo) return a.activo ? -1 : 1;
       return String(a.sortName).localeCompare(String(b.sortName), 'es', { sensitivity: 'base' });
     });
+
+    // Sorted by one stat column: highest first, ties keep the default order above (stable by original index).
+    if (state.balanceSort) {
+      var sortStat = state.balanceSort;
+      allRows.forEach(function (r, i) { r._i = i; });
+      allRows.sort(function (a, b) {
+        var diff = (Number(b.values[sortStat]) || 0) - (Number(a.values[sortStat]) || 0);
+        return diff !== 0 ? diff : a._i - b._i;
+      });
+    }
 
     var rows = allRows.filter(function (r) {
       if (!matchesSearch_(statsDisplayNombre_(r.playerId, r.nombre))) return false;

@@ -2360,3 +2360,32 @@ body[data-section="resultados"] .partido-nav-btn { border-color: var(--tema-acen
 }
 .orden-btn:hover, .orden-btn:focus-visible { color: var(--white); }
 .orden-btn[data-dir="desc"] .orden-flecha { transform: rotate(180deg); }
+
+/* BALANCE view: the GOL/AST/PA/PI headers sort the table (see ordenarBalance_ in app.js). A small triangle under
+   each label shows they can be clicked (faint) and which one is sorted (bright, high to low). It is drawn in the
+   header's bottom padding, so nothing shifts or widens when the sort changes. */
+#leaderboard-table.balance-mode th.sortable {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  /* equal top/bottom so the label sits level with "Jugador"; the triangle lives in the bottom padding */
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+#leaderboard-table.balance-mode th.sortable::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0.3rem;
+  transform: translateX(-50%);
+  border: 0.3rem solid transparent;
+  border-bottom: 0;
+  border-top-color: currentColor;
+  opacity: 0.35;
+}
+#leaderboard-table.balance-mode th.sortable:hover,
+#leaderboard-table.balance-mode th.sortable:focus-visible { color: var(--white); }
+#leaderboard-table.balance-mode th.sortable:hover::after,
+#leaderboard-table.balance-mode th.sortable:focus-visible::after { opacity: 0.8; }
+#leaderboard-table.balance-mode th.sortable[aria-sort="descending"] { color: var(--accent-light); }
+#leaderboard-table.balance-mode th.sortable[aria-sort="descending"]::after { opacity: 1; }
