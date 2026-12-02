@@ -40,6 +40,8 @@
     era: '__all__',
     teamEra: '',             // Resultados page's season dropdown (set to the current era in populateTeamEraFilter) — independent of "era" above (Individuales)
     teamView: 'resultados',
+    teamRecientes: false,     // Resultados list newest-first ("Más recientes primero" toggle; #resultados?orden=recientes)
+    temporadaActual: null,    // season object last drawn by renderTemporadaSeason_, so the toggle can redraw without refetching
     teamEraHasTxJ: true,  // Equipo tab's Resultados/Alineaciones toggle (Stage 7) — independent of teamEra
     search: '',
     detail: false,           // "Mostrar detalle" toggle — off by default
@@ -3154,6 +3156,7 @@
       path = 'resultados';
       if (state.teamEra !== currentEraValue_()) add('era', state.teamEra);
       if (state.teamView !== 'resultados') add('vista', state.teamView);
+      if (state.teamRecientes) add('orden', 'recientes');
     } else if (section === 'estadisticas') {
       var tab = activeSubTab_('#estadisticas-subnav', 'tab') || 'temporada';
       path = 'estadisticas/' + (ESTAD_TAB_TO_SLUG_[tab] || 'equipo');
@@ -3261,6 +3264,7 @@
       resSel.value = resEra;
       state.teamEra = resEra;
       state.teamView = p.vista === 'alineaciones' ? 'alineaciones' : 'resultados';
+      state.teamRecientes = p.orden === 'recientes';
       activateSection_('resultados');
     } else if (seg0 === 'jugadores') {
       activateSection_('jugadores');
@@ -4147,12 +4151,19 @@
    * the Historial tab's stat selector, for a consistent toggle look
    * across the site rather than a second control style. */
   function setupTemporadaViewToggle_() {
-    document.querySelectorAll('#temporada-view-selector .stat-btn').forEach(function (btn) {
+    document.querySelectorAll('#temporada-view-selector .stat-btn[data-view]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.teamView = btn.dataset.view;
         applyTemporadaView_();
         syncHash_(true);
       });
+    });
+    // "Más recientes primero": redraws the cached season in reverse order (Resultados view only).
+    var ordenBtn = document.getElementById('orden-recientes-btn');
+    if (ordenBtn) ordenBtn.addEventListener('click', function () {
+      state.teamRecientes = !state.teamRecientes;
+      if (state.temporadaActual) renderTemporadaSeason_(state.temporadaActual);
+      syncHash_(true);
     });
   }
 
@@ -4162,10 +4173,16 @@
     // to Resultados and disable the Alineaciones button rather than
     // showing an empty/misleading view for those seasons.
     if (!state.teamEraHasTxJ && state.teamView === 'alineaciones') state.teamView = 'resultados';
-    document.querySelectorAll('#temporada-view-selector .stat-btn').forEach(function (btn) {
+    document.querySelectorAll('#temporada-view-selector .stat-btn[data-view]').forEach(function (btn) {
       btn.classList.toggle('active', btn.dataset.view === state.teamView);
       if (btn.dataset.view === 'alineaciones') btn.disabled = !state.teamEraHasTxJ;
     });
+    var ordenBtn = document.getElementById('orden-recientes-btn');
+    if (ordenBtn) {
+      ordenBtn.hidden = state.teamView !== 'resultados';
+      ordenBtn.classList.toggle('active', state.teamRecientes);
+      ordenBtn.setAttribute('aria-pressed', state.teamRecientes ? 'true' : 'false');
+    }
     document.getElementById('matches-wrap').hidden = state.teamView !== 'resultados';
     document.getElementById('alineaciones-wrap').hidden = state.teamView !== 'alineaciones';
   }
@@ -4380,15 +4397,17 @@
   function renderTemporadaSeason_(season) {
     if (!season) return;
 
+    state.temporadaActual = season;
     var list = document.getElementById('matches-wrap');
     var matches = season.matches || []; // chronological order: J1 first
+    var ordenados = state.teamRecientes ? matches.slice().reverse() : matches; // only the Resultados list follows the toggle
     if (!matches.length) {
       list.innerHTML = '<p class="detail-message">Sin partidos jugados todavía.</p>';
     } else {
       // One item per match (always one per line), grouped under a month
       // heading so each item can carry a plain "24 de mayo" date.
       var mesActual = '';
-      list.innerHTML = matches.map(function (m) {
+      list.innerHTML = ordenados.map(function (m) {
         var f = String(m.fecha || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
         var mesKey = f ? f[1] + '-' + f[2] : '';
         var header = '';
