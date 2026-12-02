@@ -41,7 +41,11 @@
     teamEra: '',             // Resultados page's season dropdown (set to the current era in populateTeamEraFilter) — independent of "era" above (Individuales)
     teamView: 'resultados',
     teamRecientes: false,     // Resultados list newest-first ("Más recientes primero" toggle; #resultados?orden=recientes)
-    balanceSort: { col: 'JUGADOR', dir: 'asc' }, // BALANCE view sort: JUGADOR asc = default (current players first, then A-Z); GOL/AST/PA/PI start high-to-low
+    sorts: {},                // per-table sort choice {col, dir}, by table key (see SORT_DEFAULTS_); missing = that table's default
+    matchDetailLast: null,    // detail block last drawn by renderMatchDetailLeaderboard, so a header click can redraw without refetching
+    teamBalanceRows: null,    // rows last drawn in the Equipo all-seasons balance table
+    otrasTablas: {},          // rows last drawn in each Otras table, by table id
+    perfilDetailRepaint: null, // redraws the profile's per-match grid (set when it is built)
     temporadaActual: null,    // season object last drawn by renderTemporadaSeason_, so the toggle can redraw without refetching
     teamEraHasTxJ: true,  // Equipo tab's Resultados/Alineaciones toggle (Stage 7) — independent of teamEra
     search: '',
@@ -643,6 +647,7 @@
     setupSections();
     setupMenuMovil_();
     setupScrollHints_();
+    setupOrdenTablas_();
     // Inicio is the site's default landing view — set here (not just in
     // index.html's static markup) so it's driven by the same single
     // function every other section switch uses, rather than two places
@@ -3502,6 +3507,9 @@
     state.perfilNombre = nombre;
     state.perfilStat = 'BALANCE';
     state.perfilGrafica = 'GOL_AST';
+    delete state.sorts.perfilStats; // a new profile starts from the default order of its tables
+    delete state.sorts.perfilDetail;
+    state.perfilDetailRepaint = null;
     resetPerfilStatSelector_();
     resetPerfilGraficaSelector_();
     renderPerfilStatsView_(playerId, nombre);
@@ -3824,7 +3832,14 @@
       ranges[stat] = { min: Math.min.apply(null, vals), max: Math.max.apply(null, vals) };
     });
 
-    var rowsHtml = eras.map(function (era) {
+    refrescarCabeceraOrden_('perfil-stats-table', 'perfilStats');
+    var erasOrden = ((data.seasons) || []).map(function (x) { return x.era; });
+    var erasOrdenadas = ordenarFilas_(eras, ordenActual_('perfilStats'), function (era, col) {
+      if (col === 'temp') return erasOrden.indexOf(era);
+      var v = byEra[era][col];
+      return v === null || v === undefined ? null : Number(v);
+    });
+    var rowsHtml = erasOrdenadas.map(function (era) {
       var cells = STATS_ORDER.map(function (stat) {
         var v = byEra[era][stat];
         var color = (v === null || v === undefined) ? null : scaleColor_(v, ranges[stat].min, ranges[stat].max, COLORS.greyCell, COLORS.scaleBest);
@@ -3968,9 +3983,17 @@
         // would mix unrelated matches, and the one number that DOES sum
         // cleanly, the career total, already has its own home on the
         // BALANCE tab).
-        var headHtml = '<tr><th>Temporada</th><th>TOTAL</th>' + cols.map(function (i) { return '<th>' + i + '</th>'; }).join('') + '</tr>';
+        // Only Temporada and TOTAL sort: matchday numbers mean nothing across seasons.
+        function pintar() {
+        var ordenDetalle = ordenActual_('perfilDetail');
+        var headHtml = '<tr>' + thOrdenableHtml_('perfilDetail', 'temp', 'Temporada', ordenDetalle) + thOrdenableHtml_('perfilDetail', 'total', 'TOTAL', ordenDetalle) +
+          cols.map(function (i) { return '<th>' + i + '</th>'; }).join('') + '</tr>';
+        var erasOrden = (data.seasons || []).map(function (x) { return x.era; });
+        var eraInfoOrdenada = ordenarFilas_(eraInfo, ordenDetalle, function (e, col) {
+          return col === 'temp' ? erasOrden.indexOf(e.era) : (Number(row.byEra[e.era]) || 0);
+        });
 
-        var bodyHtml = eraInfo.map(function (e) {
+        var bodyHtml = eraInfoOrdenada.map(function (e) {
           var offSpan = Math.max(0, cols.length - e.realCols);
           var gameCells = cols.map(function (i) {
             var idx = i - 1;
@@ -3993,6 +4016,9 @@
 
         document.querySelector('#perfil-stat-detail-table thead').innerHTML = headHtml;
         document.querySelector('#perfil-stat-detail-table tbody').innerHTML = bodyHtml;
+        }
+        state.perfilDetailRepaint = pintar;
+        pintar();
         msg.hidden = true;
         wrap.hidden = false;
       })
@@ -4318,8 +4344,10 @@
     }).filter(function (r) { return r.standings; });
   }
 
-  function renderTeamBalanceRows_(rows) {
+  function renderTeamBalanceRows_(rows, soloTabla) {
+    state.teamBalanceRows = rows;
     showTeamBalance_();
+    refrescarCabeceraOrden_('team-balance-table', 'equipo');
     var tbody = document.querySelector('#team-balance-table tbody');
     if (!rows.length) {
       tbody.innerHTML = '<tr><td colspan="10" style="color:#7fa3a8;">Sin datos.</td></tr>';
@@ -4351,7 +4379,14 @@
       ranges[k] = { min: Math.min.apply(null, vals), max: Math.max.apply(null, vals) };
     });
 
-    tbody.innerHTML = rows.map(function (r) {
+    // `rows` arrives newest-first (the default). The table shows a sorted copy; the TOTAL row and the chart use all of `rows`.
+    var erasOrden = ((state.data && state.data.seasons) || []).map(function (x) { return x.era; });
+    var filasOrdenadas = ordenarFilas_(rows, ordenActual_('equipo'), function (r, col) {
+      if (col === 'temp') return erasOrden.indexOf(r.era);
+      var v = standingsStat_(r.standings, col);
+      return v === null || v === undefined ? null : Number(v);
+    });
+    tbody.innerHTML = filasOrdenadas.map(function (r) {
       var cells = STAT_KEYS.map(function (k) {
         var v = standingsStat_(r.standings, k);
         var endpoints = SCALE_ENDPOINTS[k];
@@ -4372,7 +4407,7 @@
     }).join('');
     tbody.innerHTML += '<tr class="total-row"><td class="val-strong">TOTAL</td>' + totalCells + '</tr>';
 
-    renderTeamGoalsChart_(rows);
+    if (!soloTabla) renderTeamGoalsChart_(rows);
   }
 
   /** GF/GC per season — a line chart, same visual language as the
@@ -4605,6 +4640,126 @@
     return h + ':' + min + ' ' + suffix;
   }
 
+  // ---------------- Sortable table headers (shared by every stats table) ----------------
+  // Every sortable header shows an arrow beside its name once it is the active sort (up = ascending, down =
+  // descending), like the "Fecha" control in Resultados. Each table keeps its own choice in state.sorts[key];
+  // a table without a choice uses its default (the order it always had). TOTAL rows are never sorted.
+  var SORT_DEFAULTS_ = {
+    balance: { col: 'JUGADOR', dir: 'asc' },   // Individuales BALANCE: current players first, then A-Z
+    simple: { col: 'TOT', dir: 'desc' },       // Individuales GOL/AST/PA/PI
+    eras: { col: 'TOT', dir: 'desc' },         // Individuales detail, all seasons (one column per season)
+    match: { col: 'TOT', dir: 'desc' },        // Individuales detail, one season (one column per match)
+    equipo: { col: 'temp', dir: 'desc' },      // Equipo all-seasons balance: newest season first
+    rivales: { col: 'pj', dir: 'desc' },
+    horarios: { col: 'hora', dir: 'asc' },
+    perfilStats: { col: 'temp', dir: 'desc' }, // profile career table: newest season first
+    perfilDetail: { col: 'temp', dir: 'desc' }
+  };
+  var SORT_ARROW_SVG_ = '<svg class="sort-arrow" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /** Names and clock times start A-Z / earliest first; everything else starts high-to-low (newest season first). */
+  function dirInicialOrden_(col) { return (col === 'JUGADOR' || col === 'rival' || col === 'hora') ? 'asc' : 'desc'; }
+
+  /** The sort in effect for a table: its saved choice, or the default if none / if that column no longer exists. */
+  function ordenActual_(key, colsValidas) {
+    var s = state.sorts[key] || SORT_DEFAULTS_[key];
+    if (colsValidas && colsValidas.indexOf(s.col) === -1) s = SORT_DEFAULTS_[key];
+    return s;
+  }
+
+  /** Attributes + arrow for a header cell; `labelHtml` is already-escaped HTML. */
+  function thOrdenableHtml_(key, col, labelHtml, orden, extraAttrs, clase) {
+    var activa = orden.col === col;
+    var dir = activa ? orden.dir : dirInicialOrden_(col);
+    return '<th class="sortable' + (clase ? ' ' + clase : '') + '" data-sort-table="' + key + '" data-sort="' + esc(col) + '" data-dir="' + dir + '" tabindex="0" aria-sort="' +
+      (activa ? (dir === 'asc' ? 'ascending' : 'descending') : 'none') + '"' + (extraAttrs || '') + '><span class="sort-label">' + labelHtml + SORT_ARROW_SVG_ + '</span></th>';
+  }
+
+  /** Makes the header cells of a table that is written statically in index.html sortable (once, at startup). */
+  function decorarCabeceraOrdenable_(tableId, key, cols) {
+    [].forEach.call(document.querySelectorAll('#' + tableId + ' thead th'), function (th, i) {
+      if (!cols[i]) return;
+      th.classList.add('sortable');
+      if (i === cols.length - 1) th.classList.add('sort-edge'); // last column: room for its arrow on phones (see style.css)
+      th.dataset.sortTable = key;
+      th.dataset.sort = cols[i];
+      th.tabIndex = 0;
+      th.innerHTML = '<span class="sort-label">' + th.innerHTML + SORT_ARROW_SVG_ + '</span>';
+    });
+    refrescarCabeceraOrden_(tableId, key);
+  }
+
+  /** Updates which header is marked active (and which way) after the table is drawn. */
+  function refrescarCabeceraOrden_(tableId, key) {
+    var orden = ordenActual_(key);
+    [].forEach.call(document.querySelectorAll('#' + tableId + ' thead th.sortable[data-sort-table="' + key + '"]'), function (th) {
+      var activa = th.dataset.sort === orden.col;
+      var dir = activa ? orden.dir : dirInicialOrden_(th.dataset.sort);
+      th.dataset.dir = dir;
+      th.setAttribute('aria-sort', activa ? (dir === 'asc' ? 'ascending' : 'descending') : 'none');
+    });
+  }
+
+  /** Returns a sorted COPY of `rows` (the table's default order is the tie-breaker, so ties never reshuffle).
+   * valueOf(row, col) gives a number or a string; null/undefined/'' (no data) always sorts last, in either direction. */
+  function ordenarFilas_(rows, orden, valueOf) {
+    var vacio = function (v) { return v === null || v === undefined || v === '' || (typeof v === 'number' && isNaN(v)); };
+    return rows.map(function (r, i) { return { r: r, i: i, v: valueOf(r, orden.col) }; })
+      .sort(function (a, b) {
+        var va = a.v, vb = b.v;
+        if (vacio(va) !== vacio(vb)) return vacio(va) ? 1 : -1;
+        var c = 0;
+        if (!vacio(va)) {
+          c = (typeof va === 'string' || typeof vb === 'string')
+            ? String(va).localeCompare(String(vb), 'es', { sensitivity: 'base' })
+            : va - vb;
+        }
+        if (c !== 0) return orden.dir === 'asc' ? c : -c;
+        return a.i - b.i;
+      })
+      .map(function (x) { return x.r; });
+  }
+
+  /** Redraws the table a header belongs to (no refetching: everything needed is already in memory). */
+  function repintarOrden_(key) {
+    if (key === 'balance' || key === 'simple' || key === 'eras') renderLeaderboard();
+    else if (key === 'match') { if (state.matchDetailLast) renderMatchDetailLeaderboard(state.matchDetailLast); }
+    else if (key === 'equipo') { if (state.teamBalanceRows) renderTeamBalanceRows_(state.teamBalanceRows, true); }
+    else if (key === 'rivales' || key === 'horarios') {
+      var t = state.otrasTablas[key === 'rivales' ? 'otras-rivales-table' : 'otras-horarios-table'];
+      if (t) renderOtrasTable_(t.tableId, t.rows, t.withTotal);
+    }
+    else if (key === 'perfilStats') renderPerfilStatsTable_(state.perfilPlayerId, state.perfilNombre);
+    else if (key === 'perfilDetail') { if (state.perfilDetailRepaint) state.perfilDetailRepaint(); }
+  }
+
+  /** One delegated listener for every sortable header on the site (click, Enter, Space). */
+  function setupOrdenTablas_() {
+    decorarCabeceraOrdenable_('team-balance-table', 'equipo', ['temp', 'pj', 'pg', 'pe', 'pp', 'rd', 'gf', 'gc', 'dif', 'ef']);
+    decorarCabeceraOrdenable_('otras-rivales-table', 'rivales', ['rival', 'pj', 'pg', 'pe', 'pp', 'rd', 'gf', 'gc', 'dif', 'ef']);
+    decorarCabeceraOrdenable_('otras-horarios-table', 'horarios', ['hora', 'pj', 'pg', 'pe', 'pp', 'rd', 'gf', 'gc', 'dif', 'ef']);
+    decorarCabeceraOrdenable_('perfil-stats-table', 'perfilStats', ['temp'].concat(STATS_ORDER));
+    function manejar(e) {
+      var th = e.target.closest('th.sortable[data-sort-table]');
+      if (!th) return;
+      var key = th.dataset.sortTable, col = th.dataset.sort;
+      var activa = th.getAttribute('aria-sort') !== 'none';
+      state.sorts[key] = { col: col, dir: activa ? (th.dataset.dir === 'asc' ? 'desc' : 'asc') : dirInicialOrden_(col) };
+      repintarOrden_(key);
+      if (e.type === 'keydown') { // the header row may have been rebuilt: put keyboard focus back on the same column
+        var nuevo = document.querySelector('th.sortable[data-sort-table="' + key + '"][data-sort="' + col + '"]');
+        if (nuevo) nuevo.focus();
+      }
+    }
+    document.addEventListener('click', manejar);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (!e.target.closest || !e.target.closest('th.sortable[data-sort-table]')) return;
+      e.preventDefault();
+      manejar(e);
+    });
+  }
+
   // ---------------- Historial (leaderboards) ----------------
   // Scoped to #stat-selector specifically (not a bare global ".stat-btn"
   // query) — that class is shared with two OTHER, unrelated selectors
@@ -4622,31 +4777,12 @@
         document.querySelectorAll('#stat-selector .stat-btn').forEach(function (b) { b.classList.remove('active'); });
         btn.classList.add('active');
         state.stat = btn.dataset.stat;
+        delete state.sorts.match; // match columns differ per stat
         document.getElementById('stat-title').innerHTML = statTitleHtml_(state.stat);
         updateDetailToggleAvailability_();
         renderLeaderboard();
         syncHash_(true);
       });
-    });
-
-    // BALANCE column headers: click / Enter / Space sorts by that stat (the header row is rebuilt on every render, so delegate).
-    var balanceHead = document.querySelector('#leaderboard-table thead');
-    function ordenarBalance_(e) {
-      var th = e.target.closest('th[data-sort]');
-      if (!th || state.stat !== 'BALANCE') return;
-      var stat = th.dataset.sort;
-      // Same column again: flip the direction. A new column: names start A-Z, stats start high-to-low.
-      if (state.balanceSort.col === stat) state.balanceSort = { col: stat, dir: state.balanceSort.dir === 'asc' ? 'desc' : 'asc' };
-      else state.balanceSort = { col: stat, dir: stat === 'JUGADOR' ? 'asc' : 'desc' };
-      renderLeaderboard();
-      if (e.type === 'keydown') { // the header row was rebuilt: put keyboard focus back on the same column
-        var nuevo = document.querySelector('#leaderboard-table th[data-sort="' + stat + '"]');
-        if (nuevo) nuevo.focus();
-      }
-    }
-    balanceHead.addEventListener('click', ordenarBalance_);
-    balanceHead.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ordenarBalance_(e); }
     });
 
     document.getElementById('player-search').addEventListener('input', function (e) {
@@ -4657,6 +4793,7 @@
 
     document.getElementById('era-filter').addEventListener('change', function (e) {
       state.era = e.target.value;
+      delete state.sorts.match; // match columns differ per season
       updateStatButtonAvailability_(data);
       renderLeaderboard();
       syncHash_(true);
@@ -5033,6 +5170,9 @@
   /** Fills one of the Otras tables. Same per-column color scales and
    * plain PJ/RD as the all-seasons balance table. */
   function renderOtrasTable_(tableId, rows, withTotal) {
+    state.otrasTablas[tableId] = { tableId: tableId, rows: rows, withTotal: withTotal };
+    var ordenKey = tableId === 'otras-rivales-table' ? 'rivales' : 'horarios';
+    refrescarCabeceraOrden_(tableId, ordenKey);
     var tbody = document.querySelector('#' + tableId + ' tbody');
     if (!rows.length) {
       tbody.innerHTML = '<tr><td colspan="10" style="color:#7fa3a8;">Sin datos.</td></tr>';
@@ -5054,7 +5194,14 @@
       var vals = rows.map(function (r) { return Number(r.standings[k]) || 0; });
       ranges[k] = { min: Math.min.apply(null, vals), max: Math.max.apply(null, vals) };
     });
-    var html = rows.map(function (r) {
+    // `rows` is in the table's default order; the table shows a sorted copy (the TOTAL row stays last).
+    var filasOrdenadas = ordenarFilas_(rows, ordenActual_(ordenKey), function (r, col) {
+      if (col === 'rival') return r.label;
+      if (col === 'hora') return r.mins;
+      var v = standingsStat_(r.standings, col);
+      return v === null || v === undefined ? null : Number(v);
+    });
+    var html = filasOrdenadas.map(function (r) {
       var cells = OTRAS_STAT_KEYS_.map(function (k) {
         var v = standingsStat_(r.standings, k);
         var color = (SCALE[k] && v !== null) ? (k === 'ef' ? efColor_(v) : scaleColor_(v, ranges[k].min, ranges[k].max, SCALE[k].low, SCALE[k].high)) : null;
@@ -6069,16 +6216,9 @@
   function renderBalanceLeaderboard(data) {
     // Every header is a sort button. The arrow next to the active one points the way it is sorted (up = ascending,
     // down = descending), like the "Fecha" control in Resultados; the others show a faint preview arrow on hover.
-    var sortActual = state.balanceSort;
+    var sortActual = ordenActual_('balance');
     setTableHead('<tr>' + ['JUGADOR'].concat(STATS_ORDER).map(function (col) {
-      var activa = sortActual.col === col;
-      var dir = activa ? sortActual.dir : (col === 'JUGADOR' ? 'asc' : 'desc');
-      var etiqueta = col === 'JUGADOR' ? 'Jugador' : col;
-      return '<th class="sortable" data-sort="' + col + '" data-dir="' + dir + '" tabindex="0" aria-sort="' +
-        (activa ? (dir === 'asc' ? 'ascending' : 'descending') : 'none') + '" title="Ordenar por ' + etiqueta.toLowerCase() + '">' +
-        '<span class="sort-label">' + etiqueta +
-        '<svg class="sort-arrow" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-        '</span></th>';
+      return thOrdenableHtml_('balance', col, col === 'JUGADOR' ? 'Jugador' : col, sortActual, ' title="Ordenar por ' + (col === 'JUGADOR' ? 'jugador' : col) + '"');
     }).join('') + '</tr>');
 
     // Union of every player appearing in ANY of the 4 stat blocks — GOL
@@ -6128,12 +6268,7 @@
         });
       }
     } else {
-      allRows.forEach(function (r, i) { r._i = i; });
-      allRows.sort(function (a, b) {
-        var diff = (Number(a.values[sortActual.col]) || 0) - (Number(b.values[sortActual.col]) || 0);
-        if (diff !== 0) return ordenAsc ? diff : -diff;
-        return a._i - b._i;
-      });
+      allRows = ordenarFilas_(allRows, sortActual, function (r, col) { return r.values[col] === undefined || r.values[col] === null ? null : Number(r.values[col]); });
     }
 
     var rows = allRows.filter(function (r) {
@@ -6192,7 +6327,8 @@
   function renderSimpleLeaderboard(statBlock) {
     var valueHeader = 'TOT';
     var todas = state.era === '__all__';
-    setTableHead('<tr><th>#</th><th>Jugador</th><th>' + esc(valueHeader) + '</th></tr>');
+    var ordenSimple = ordenActual_('simple');
+    setTableHead('<tr><th>#</th>' + thOrdenableHtml_('simple', 'JUGADOR', 'Jugador', ordenSimple) + thOrdenableHtml_('simple', 'TOT', esc(valueHeader), ordenSimple, '', 'sort-edge') + '</tr>');
 
     var allRows;
     if (todas) {
@@ -6219,6 +6355,8 @@
     }
 
     var scales = rankTotalStyles_(rows.map(function (r) { return { rank: r.rank, total: r.val }; }));
+    // Rank numbers stay as computed from the totals; only the order of the rows changes.
+    rows = ordenarFilas_(rows, ordenSimple, function (r, col) { return col === 'JUGADOR' ? statsDisplayNombre_(r.p.playerId, r.p.nombre) : Number(r.val); });
 
     setTableBody(rows.map(function (r) {
       // One specific season selected -> the dorsal that player actually
@@ -6238,8 +6376,9 @@
    * sorted (total desc, dorsal-tiebreak) physical row order. */
   function renderEraWideLeaderboard(statBlock) {
     var eras = statBlock.eras; // oldest-first, matches the historical doc's own layout — real keys, never abbreviated
-    var headCells = ['#', 'Jugador', 'TOT'].concat(eras.map(formatEraLabel_));
-    setTableHead('<tr>' + headCells.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr>');
+    var ordenEras = ordenActual_('eras', ['JUGADOR', 'TOT'].concat(eras.map(function (e) { return 'e:' + e; })));
+    setTableHead('<tr><th>#</th>' + thOrdenableHtml_('eras', 'JUGADOR', 'Jugador', ordenEras) + thOrdenableHtml_('eras', 'TOT', 'TOT', ordenEras) +
+      eras.map(function (era) { return thOrdenableHtml_('eras', 'e:' + era, esc(formatEraLabel_(era)), ordenEras); }).join('') + '</tr>');
 
     // statBlock.players is already sorted total desc, dorsal-tiebreak —
     // rank the full list before the search box filters it down.
@@ -6253,6 +6392,12 @@
     }
 
     var scales = rankTotalStyles_(rows.map(function (r) { return { rank: r.rank, total: r.p.total }; }));
+    rows = ordenarFilas_(rows, ordenEras, function (r, col) {
+      if (col === 'JUGADOR') return statsDisplayNombre_(r.p.playerId, r.p.nombre);
+      if (col === 'TOT') return Number(r.p.total);
+      var v = r.p.byEra && r.p.byEra[col.slice(2)];
+      return v === undefined || v === null ? null : Number(v); // not on that season's roster: always last
+    });
 
     var maxEraVal = 0;
     rows.forEach(function (r) {
@@ -6284,9 +6429,15 @@
    * [Default]/[Autogoles] utility rows (GOL only) styled distinctly
    * and left out of the rank count. */
   function renderMatchDetailLeaderboard(detail) {
+    state.matchDetailLast = detail;
     var columns = detail.columns || [];
-    var fixedHeadHtml = ['#', 'Jugador', 'TOT'].map(function (h) { return '<th>' + esc(h) + '</th>'; });
-    var matchHeadHtml = columns.map(function (c) { return '<th>' + jornadaHeaderHtml(c.partido) + '</th>'; });
+    // PI cells are position codes (POR/DEF/...), which have no meaningful order: its match columns are not sortable.
+    var matchSortable = state.stat !== 'PI';
+    var ordenMatch = ordenActual_('match', ['JUGADOR', 'TOT'].concat(matchSortable ? columns.map(function (c, i) { return 'm:' + i; }) : []));
+    var fixedHeadHtml = ['<th>#</th>', thOrdenableHtml_('match', 'JUGADOR', 'Jugador', ordenMatch), thOrdenableHtml_('match', 'TOT', 'TOT', ordenMatch)];
+    var matchHeadHtml = columns.map(function (c, i) {
+      return matchSortable ? thOrdenableHtml_('match', 'm:' + i, jornadaHeaderHtml(c.partido), ordenMatch, '', 'sort-narrow') : '<th>' + jornadaHeaderHtml(c.partido) + '</th>';
+    });
     var barCellsHtml = ['<td class="result-bar result-bar-lead"></td>', '<td class="result-bar result-bar-lead"></td>', '<td class="result-bar result-bar-lead"></td>'].concat(
       columns.map(function (c) {
         var cls = c.resultado === 'g' ? 'result-bar-g' : c.resultado === 'p' ? 'result-bar-p' : c.resultado === 'e' ? (c.pkWin ? 'result-bar-ex' : 'result-bar-e') : '';
@@ -6310,6 +6461,15 @@
       setTableBody('<tr><td colspan="100" style="color:#7fa3a8;">Sin resultados.</td></tr>');
       return;
     }
+    // Sort the real players; the [Default]/[Autogoles] utility rows stay pinned at the bottom.
+    var jugadoresOrdenados = ordenarFilas_(rankedPlayers.filter(function (r) { return !r.p.isUtility; }), ordenMatch, function (r, col) {
+      if (col === 'JUGADOR') return statsDisplayNombre_(r.p.playerId, r.p.nombre);
+      if (col === 'TOT') return Number(r.p.total);
+      var v = (r.p.byMatch || [])[Number(col.slice(2))];
+      if (v === null || v === undefined || v === '') return null;
+      return v === 'x' ? 1 : Number(v); // PA marks attendance with "x"
+    });
+    rankedPlayers = jugadoresOrdenados.concat(rankedPlayers.filter(function (r) { return r.p.isUtility; }));
 
     var scales = rankTotalStyles_(
       rankedPlayers.filter(function (r) { return r.rank !== null; })

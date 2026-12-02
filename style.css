@@ -2361,18 +2361,19 @@ body[data-section="resultados"] .partido-nav-btn { border-color: var(--tema-acen
 .orden-btn:hover, .orden-btn:focus-visible { color: var(--white); }
 .orden-btn[data-dir="desc"] .orden-flecha { transform: rotate(180deg); }
 
-/* BALANCE view: every header sorts the table (see ordenarBalance_ in app.js). Same arrow language as the "Fecha"
-   control in Resultados: the arrow next to the active header's name points the way it is sorted (up = ascending,
-   down = descending). The arrow is absolutely positioned beside the label, so nothing shifts when the sort changes. */
-#leaderboard-table.balance-mode th.sortable {
+/* Sortable table headers (every stats table: see "Sortable table headers" in app.js). Same arrow language as the
+   "Fecha" control in Resultados: the arrow next to the active header's name points the way it is sorted (up =
+   ascending, down = descending). The arrow is absolutely positioned beside the label, so no column changes width when
+   the sort changes. */
+table th.sortable {
   cursor: pointer;
   user-select: none;
 }
-#leaderboard-table.balance-mode th.sortable .sort-label {
+table th.sortable .sort-label {
   position: relative;
   display: inline-block;
 }
-#leaderboard-table.balance-mode th.sortable .sort-arrow {
+table th.sortable .sort-arrow {
   position: absolute;
   left: 100%;
   top: 50%;
@@ -2382,17 +2383,32 @@ body[data-section="resultados"] .partido-nav-btn { border-color: var(--tema-acen
   opacity: 0;
   display: none; /* not just invisible: a hidden arrow would still count as overflow in the table's scroll area */
 }
-#leaderboard-table.balance-mode th.sortable[data-dir="desc"] .sort-arrow { transform: rotate(180deg); }
-#leaderboard-table.balance-mode th.sortable:hover,
-#leaderboard-table.balance-mode th.sortable:focus-visible { color: var(--white); }
-#leaderboard-table.balance-mode th.sortable:hover .sort-arrow,
-#leaderboard-table.balance-mode th.sortable:focus-visible .sort-arrow { display: block; opacity: 0.45; }
-#leaderboard-table.balance-mode th.sortable[aria-sort="ascending"],
-#leaderboard-table.balance-mode th.sortable[aria-sort="descending"] { color: var(--accent-light); }
-#leaderboard-table.balance-mode th.sortable[aria-sort="ascending"] .sort-arrow,
-#leaderboard-table.balance-mode th.sortable[aria-sort="descending"] .sort-arrow { display: block; opacity: 1; }
-/* Phones: the Jugador column's right padding is trimmed so the arrow beside the last header (PI) still fits inside the table. */
+table th.sortable[data-dir="desc"] .sort-arrow { transform: rotate(180deg); }
+table th.sortable:hover,
+table th.sortable:focus-visible { color: var(--white); }
+table th.sortable:hover .sort-arrow,
+table th.sortable:focus-visible .sort-arrow { display: block; opacity: 0.45; }
+table th.sortable[aria-sort="ascending"],
+table th.sortable[aria-sort="descending"] { color: var(--accent-light); }
+table th.sortable[aria-sort="ascending"] .sort-arrow,
+table th.sortable[aria-sort="descending"] .sort-arrow { display: block; opacity: 1; }
+/* Phones: the Individuales Balance table's Jugador column gives up some right padding so the arrow beside its last header (PI) still fits. */
 @media (max-width: 640px) {
   #leaderboard-table.balance-mode th:nth-child(1),
   #leaderboard-table.balance-mode td:nth-child(1) { padding-right: 0.75rem; }
+}
+
+/* Narrow two-line match headers (J2 / CAN): the arrow goes under the label instead of beside it, where it would not fit. */
+#leaderboard-table th.sortable.sort-narrow { padding-bottom: 1.35rem; }
+table th.sortable.sort-narrow .sort-arrow {
+  left: 50%;
+  top: 100%;
+  margin: 0.15em 0 0 -0.45em;
+}
+/* Phones: the last column of the narrow Individuales (simple) and profile career tables gets room for its arrow, so the table does not gain a sideways scroll. */
+@media (max-width: 640px) {
+  #leaderboard-table th.sort-edge,
+  #perfil-stats-table th.sort-edge { padding-right: 1.2rem; }
+  #leaderboard-table.balance-mode th:nth-child(1),
+  #leaderboard-table.balance-mode td:nth-child(1) { padding-left: 0.5rem; }
 }
