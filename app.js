@@ -170,6 +170,14 @@
       ? scaleColor_(n, 0, 0.5, COLORS.bad, COLORS.greyCell)
       : scaleColor_(n, 0.5, 1, COLORS.greyCell, COLORS.good);
   }
+  /** DIF scale (goal difference): 3 anchors like GF/GC — 0 = base grey, negatives fade to the GC purple (strongest at the worst value), positives fade to the GF blue (strongest at the best value). */
+  function difColor_(v, min, max) {
+    var n = Number(v);
+    if (isNaN(n)) return null;
+    if (n < 0) return min < 0 ? lerpColor_(COLORS.greyCell, COLORS.gcColor, Math.min(1, n / min)) : COLORS.greyCell;
+    if (n > 0) return max > 0 ? lerpColor_(COLORS.greyCell, COLORS.scaleBest, Math.min(1, n / max)) : COLORS.greyCell;
+    return COLORS.greyCell;
+  }
   function styleAttr_(hex) {
     return hex ? ' style="background:' + hex + '"' : '';
   }
@@ -4357,10 +4365,9 @@
     var STAT_KEYS = ['pj', 'pg', 'pe', 'pp', 'rd', 'gf', 'gc', 'dif', 'ef'];
     // Per-column scale endpoints — not the uniform grey -> blue gradient
     // every other table on the site uses. PJ and RD have no entry (no
-    // scale at all, just plain counts). DIF's low end is GC's own high color
-    // (purple) rather than the usual grey, since it's framed as "as bad
-    // as the worst GC" to "as good as the best GF" instead of a plain
-    // low/high spread.
+    // scale at all, just plain counts). DIF is a 3-step scale handled by
+    // difColor_ (purple for negatives, grey at 0, blue for positives);
+    // its entry below only marks that the column is colored.
     var SCALE_ENDPOINTS = {
       pg: { low: COLORS.greyCell, high: COLORS.good },
       pe: { low: COLORS.greyCell, high: COLORS.draw },
@@ -4390,7 +4397,7 @@
       var cells = STAT_KEYS.map(function (k) {
         var v = standingsStat_(r.standings, k);
         var endpoints = SCALE_ENDPOINTS[k];
-        var color = (v === null || v === undefined || !endpoints) ? null : (k === 'ef' ? efColor_(v) : scaleColor_(v, ranges[k].min, ranges[k].max, endpoints.low, endpoints.high));
+        var color = (v === null || v === undefined || !endpoints) ? null : (k === 'ef' ? efColor_(v) : k === 'dif' ? difColor_(v, ranges[k].min, ranges[k].max) : scaleColor_(v, ranges[k].min, ranges[k].max, endpoints.low, endpoints.high));
         return '<td class="val-strong"' + styleAttr_(color) + '>' + (v === null || v === undefined ? '' : esc(k === 'ef' ? formatEf_(v) : v)) + '</td>';
       }).join('');
       return '<tr><td class="val-strong"><a class="era-link" href="' + esc(hrefEra_(r.era)) + '" data-era-link="' + esc(r.era) + '">' + esc(formatEraLabel_(r.era)) + '</a></td>' + cells + '</tr>';
@@ -5204,7 +5211,7 @@
     var html = filasOrdenadas.map(function (r) {
       var cells = OTRAS_STAT_KEYS_.map(function (k) {
         var v = standingsStat_(r.standings, k);
-        var color = (SCALE[k] && v !== null) ? (k === 'ef' ? efColor_(v) : scaleColor_(v, ranges[k].min, ranges[k].max, SCALE[k].low, SCALE[k].high)) : null;
+        var color = (SCALE[k] && v !== null) ? (k === 'ef' ? efColor_(v) : k === 'dif' ? difColor_(v, ranges[k].min, ranges[k].max) : scaleColor_(v, ranges[k].min, ranges[k].max, SCALE[k].low, SCALE[k].high)) : null;
         return '<td class="val-strong"' + styleAttr_(color) + '>' + esc(k === 'ef' ? formatEf_(v) : v) + '</td>';
       }).join('');
       return '<tr><td class="val-strong">' + esc(r.label) + '</td>' + cells + '</tr>';
