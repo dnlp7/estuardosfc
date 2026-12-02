@@ -2248,6 +2248,11 @@
     viajes: 'Estuardos FC — Viajes'
   };
 
+  var MENU_LABELS_ = {
+    inicio: 'Inicio', resultados: 'Resultados', estadisticas: 'Estadísticas', jugadores: 'Jugadores',
+    historia: 'Historia', viajes: 'Viajes', perfil: 'Jugadores', partido: 'Resultados'
+  };
+
   function activateSection_(name) {
     // Every call here is a real "go to this section" action (nav click,
     // Plantel card -> Perfil, Volver, a #jugador/<id> deep link) — a
@@ -2265,6 +2270,9 @@
     document.querySelectorAll('.main-tab-btn').forEach(function (b) {
       b.classList.toggle('active', b.dataset.section === name);
     });
+    // Phone menu button shows where you are (a profile counts as Jugadores, a match sheet as Resultados).
+    var menuActual = document.getElementById('menu-actual');
+    if (menuActual) menuActual.textContent = MENU_LABELS_[name] || 'Menú';
     document.querySelectorAll('.section-panel').forEach(function (p) {
       p.classList.toggle('active', p.id === 'section-' + name);
     });
