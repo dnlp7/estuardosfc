@@ -3195,7 +3195,21 @@
    * (back goes to the previous page/tab), replaceState for filter-style
    * controls (back doesn't have to unwind every dropdown change).
    * Neither fires hashchange, so nothing re-renders. */
+  /** Estadísticas and Jugadores have sub-tabs: the browser tab / history title names the open one. (Other pages keep their own titles.) */
+  var TITULOS_SUBTABS_ = {
+    estadisticas: { temporada: 'Equipo', historial: 'Individuales', lideres: 'Líderes', records: 'Récords', otras: 'Otras' },
+    jugadores: { actual: 'Plantel Actual', previos: 'Miembros Previos' }
+  };
+  function actualizarTituloSubtab_() {
+    var section = document.body.dataset.section;
+    var nombre = section === 'estadisticas'
+      ? TITULOS_SUBTABS_.estadisticas[activeSubTab_('#estadisticas-subnav', 'tab')]
+      : section === 'jugadores' ? TITULOS_SUBTABS_.jugadores[activeSubTab_('#jugadores-subnav', 'jtab')] : null;
+    if (nombre && SECTION_TITLES_[section]) document.title = SECTION_TITLES_[section].replace(/ — (.*)$/, ' — $1: ') + nombre;
+  }
+
   function syncHash_(replace) {
+    actualizarTituloSubtab_();
     var h = '#' + buildHash_();
     if (h === location.hash) return;
     try {
