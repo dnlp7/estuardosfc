@@ -51,6 +51,7 @@
   </div>
 
   <header class="site-header">
+    <h1 class="sr-only">Estuardos FC — estadísticas, resultados y plantel</h1>
     <button type="button" class="site-badge-btn" id="site-badge-btn" aria-label="Inicio">
       <img src="images/Escudo.png" alt="Estuardos FC" class="site-badge">
     </button>
@@ -150,7 +151,7 @@
           <div class="solid-box">
           <h3 id="season-goals-title">Goles por Jornada</h3>
           <div class="chart-wrap" id="season-goals-chart-wrap">
-            <canvas id="season-goals-chart"></canvas>
+            <canvas id="season-goals-chart" role="img" aria-label="Gráfica de goles a favor y en contra por jornada de la temporada"></canvas>
           </div>
           </div>
         </div>
@@ -177,7 +178,7 @@
         <div class="solid-box">
         <h3 id="team-goals-title" hidden>Goles por Temporada</h3>
         <div class="chart-wrap" id="team-goals-chart-wrap" hidden>
-          <canvas id="team-goals-chart"></canvas>
+          <canvas id="team-goals-chart" role="img" aria-label="Gráfica de goles a favor y en contra por temporada"></canvas>
         </div>
         </div>
       </section>
@@ -351,14 +352,14 @@
           <div class="solid-box">
           <h3 class="otras-section-title">Goles Anotados por Partido</h3>
           <div class="chart-wrap" id="otras-goles-chart-wrap">
-            <canvas id="otras-goles-chart"></canvas>
+            <canvas id="otras-goles-chart" role="img" aria-label="Gráfica de la cantidad de partidos según los goles anotados por partido"></canvas>
           </div>
           </div>
 
           <div class="solid-box">
           <h3 class="otras-section-title">Horarios por Partido</h3>
           <div class="chart-wrap" id="otras-horarios-chart-wrap">
-            <canvas id="otras-horarios-chart"></canvas>
+            <canvas id="otras-horarios-chart" role="img" aria-label="Gráfica de partidos jugados por horario"></canvas>
           </div>
           <div class="table-wrap compact" id="otras-horarios-wrap">
             <table id="otras-horarios-table">
@@ -533,7 +534,7 @@
 
       <p id="perfil-stat-message" class="detail-message" hidden></p>
       <div class="chart-wrap" id="perfil-stat-chart-wrap" hidden>
-        <canvas id="perfil-stat-chart"></canvas>
+        <canvas id="perfil-stat-chart" role="img" aria-label="Gráfica de las estadísticas del jugador por temporada"></canvas>
       </div>
       </div>
 

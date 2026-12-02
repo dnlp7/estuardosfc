@@ -2310,3 +2310,21 @@ body[data-section="resultados"] .partido-nav-btn { border-color: var(--tema-acen
   }
   .main-nav .nav-links .main-tab-btn::after { display: none; }
 }
+
+/* Visually hidden but still read by screen readers and search engines (used for the page h1). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced motion: no hover/zoom transitions (the loading spinner stays: it is functional feedback). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

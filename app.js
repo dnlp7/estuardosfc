@@ -1,4 +1,8 @@
 (function () {
+  // Visitors who asked their device to reduce motion get charts drawn at once, without the growth animation.
+  if (window.Chart && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    Chart.defaults.animation = false;
+  }
   var DATA_URL = 'data.json';
   var TARJETAS_URL = 'tarjetas.json';
   var ICONOS_URL = 'iconos.json';
