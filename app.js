@@ -639,6 +639,7 @@
     setupTablaTooltips_();
     setupSections();
     setupMenuMovil_();
+    setupScrollHints_();
     // Inicio is the site's default landing view — set here (not just in
     // index.html's static markup) so it's driven by the same single
     // function every other section switch uses, rather than two places
@@ -2352,6 +2353,33 @@
       if (e.key === 'Escape') set(false);
     });
     window.addEventListener('hashchange', function () { set(false); });
+  }
+
+  /** Phones: tables wider than the screen scroll sideways, but nothing says so. Adds a small
+   * "Desliza..." caption under each of these tables while there is more to the right, and hides it
+   * once scrolled to the end. The caption is only displayed on phones (see .scroll-hint in style.css). */
+  function setupScrollHints_() {
+    ['team-balance-wrap', 'otras-rivales-wrap', 'otras-horarios-wrap'].forEach(function (id) {
+      var wrap = document.getElementById(id);
+      if (!wrap || !wrap.parentNode) return;
+      var hint = document.createElement('p');
+      hint.className = 'scroll-hint';
+      hint.hidden = true;
+      hint.textContent = 'Desliza para ver m\u00e1s columnas \u203a';
+      wrap.parentNode.insertBefore(hint, wrap.nextSibling);
+      function update() {
+        hint.hidden = wrap.scrollWidth - wrap.clientWidth - wrap.scrollLeft <= 2;
+      }
+      wrap.addEventListener('scroll', update, { passive: true });
+      if (window.ResizeObserver) {
+        var ro = new ResizeObserver(update);
+        ro.observe(wrap);
+        // the table inside is re-rendered when the season changes; watch it too
+        [].forEach.call(wrap.children, function (c) { ro.observe(c); });
+      }
+      window.addEventListener('resize', update);
+      update();
+    });
   }
 
   // ---------------- Perfil (player profile page) ----------------

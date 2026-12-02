@@ -2328,3 +2328,15 @@ body[data-section="resultados"] .partido-nav-btn { border-color: var(--tema-acen
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Phones: caption under tables that scroll sideways (added by setupScrollHints_ in app.js). */
+.scroll-hint { display: none; }
+@media (max-width: 640px) {
+  .scroll-hint:not([hidden]) {
+    display: block;
+    margin: 0.4rem 0 0;
+    text-align: right;
+    font-size: 0.8rem;
+    color: var(--muted-alt);
+  }
+}
