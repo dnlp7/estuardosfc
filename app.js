@@ -41,7 +41,7 @@
     teamEra: '',             // Resultados page's season dropdown (set to the current era in populateTeamEraFilter) — independent of "era" above (Individuales)
     teamView: 'resultados',
     teamRecientes: false,     // Resultados list newest-first ("Más recientes primero" toggle; #resultados?orden=recientes)
-    balanceSort: null,        // BALANCE view: which stat column (GOL/AST/PA/PI) the table is sorted by, high to low; null = default order (current players first, then by name)
+    balanceSort: { col: 'JUGADOR', dir: 'asc' }, // BALANCE view sort: JUGADOR asc = default (current players first, then A-Z); GOL/AST/PA/PI start high-to-low
     temporadaActual: null,    // season object last drawn by renderTemporadaSeason_, so the toggle can redraw without refetching
     teamEraHasTxJ: true,  // Equipo tab's Resultados/Alineaciones toggle (Stage 7) — independent of teamEra
     search: '',
@@ -4635,7 +4635,9 @@
       var th = e.target.closest('th[data-sort]');
       if (!th || state.stat !== 'BALANCE') return;
       var stat = th.dataset.sort;
-      state.balanceSort = state.balanceSort === stat ? null : stat;
+      // Same column again: flip the direction. A new column: names start A-Z, stats start high-to-low.
+      if (state.balanceSort.col === stat) state.balanceSort = { col: stat, dir: state.balanceSort.dir === 'asc' ? 'desc' : 'asc' };
+      else state.balanceSort = { col: stat, dir: stat === 'JUGADOR' ? 'asc' : 'desc' };
       renderLeaderboard();
       if (e.type === 'keydown') { // the header row was rebuilt: put keyboard focus back on the same column
         var nuevo = document.querySelector('#leaderboard-table th[data-sort="' + stat + '"]');
@@ -6065,11 +6067,18 @@
    * per-era values), but never the detail toggle (disabled whenever
    * BALANCE is active — see updateDetailToggleAvailability_). */
   function renderBalanceLeaderboard(data) {
-    // The four stat headers are sort buttons (click: high to low; click again: back to the default order).
-    setTableHead('<tr><th>Jugador</th>' + STATS_ORDER.map(function (stat) {
-      var activa = state.balanceSort === stat;
-      return '<th class="sortable" data-sort="' + stat + '" tabindex="0" aria-sort="' + (activa ? 'descending' : 'none') +
-        '" title="Ordenar por ' + stat + ' (de mayor a menor)">' + stat + '</th>';
+    // Every header is a sort button. The arrow next to the active one points the way it is sorted (up = ascending,
+    // down = descending), like the "Fecha" control in Resultados; the others show a faint preview arrow on hover.
+    var sortActual = state.balanceSort;
+    setTableHead('<tr>' + ['JUGADOR'].concat(STATS_ORDER).map(function (col) {
+      var activa = sortActual.col === col;
+      var dir = activa ? sortActual.dir : (col === 'JUGADOR' ? 'asc' : 'desc');
+      var etiqueta = col === 'JUGADOR' ? 'Jugador' : col;
+      return '<th class="sortable" data-sort="' + col + '" data-dir="' + dir + '" tabindex="0" aria-sort="' +
+        (activa ? (dir === 'asc' ? 'ascending' : 'descending') : 'none') + '" title="Ordenar por ' + etiqueta.toLowerCase() + '">' +
+        '<span class="sort-label">' + etiqueta +
+        '<svg class="sort-arrow" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '</span></th>';
     }).join('') + '</tr>');
 
     // Union of every player appearing in ANY of the 4 stat blocks — GOL
@@ -6108,13 +6117,22 @@
       return String(a.sortName).localeCompare(String(b.sortName), 'es', { sensitivity: 'base' });
     });
 
-    // Sorted by one stat column: highest first, ties keep the default order above (stable by original index).
-    if (state.balanceSort) {
-      var sortStat = state.balanceSort;
+    // Re-sort for the chosen column. Jugador desc: Z-A inside the same groups (current players still first).
+    // A stat column: by that value in the chosen direction, ties keep the default order above (stable by index).
+    var ordenAsc = sortActual.dir === 'asc';
+    if (sortActual.col === 'JUGADOR') {
+      if (!ordenAsc) {
+        allRows.sort(function (a, b) {
+          if (a.activo !== b.activo) return a.activo ? -1 : 1;
+          return String(b.sortName).localeCompare(String(a.sortName), 'es', { sensitivity: 'base' });
+        });
+      }
+    } else {
       allRows.forEach(function (r, i) { r._i = i; });
       allRows.sort(function (a, b) {
-        var diff = (Number(b.values[sortStat]) || 0) - (Number(a.values[sortStat]) || 0);
-        return diff !== 0 ? diff : a._i - b._i;
+        var diff = (Number(a.values[sortActual.col]) || 0) - (Number(b.values[sortActual.col]) || 0);
+        if (diff !== 0) return ordenAsc ? diff : -diff;
+        return a._i - b._i;
       });
     }
 
