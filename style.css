@@ -2412,3 +2412,8 @@ table th.sortable.sort-narrow .sort-arrow {
   #leaderboard-table.balance-mode th:nth-child(1),
   #leaderboard-table.balance-mode td:nth-child(1) { padding-left: 0.5rem; }
 }
+
+/* Profile career table: a season the stat was never tracked in — same striped block as the missing games in the per-match grids. */
+#perfil-stats-table td.sin-cobertura {
+  background: repeating-linear-gradient(45deg, var(--void) 0 5px, #14171a 5px 6px);
+}

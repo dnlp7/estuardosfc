@@ -2473,9 +2473,11 @@
   // URL builders for every clickable content mention. The same hashes the
   // app already uses (buildHash_/routeFromHash_), so a link opened in a new
   // tab lands on exactly the same view.
+  /** Season labels like 2026/27 go into addresses with their slash visible (the router already reads both forms). */
+  function encEra_(era) { return encodeURIComponent(era).replace(/%2F/gi, '/'); }
   function hrefPerfil_(id) { return '#jugador/' + encodeURIComponent(id); }
-  function hrefPartido_(era, jornada) { return '#partido/' + encodeURIComponent(era) + '/' + encodeURIComponent(jornada); }
-  function hrefEra_(era) { return '#resultados?era=' + encodeURIComponent(era); }
+  function hrefPartido_(era, jornada) { return '#partido/' + encEra_(era) + '/' + encodeURIComponent(jornada); }
+  function hrefEra_(era) { return '#resultados?era=' + encEra_(era); }
   // Ctrl/Cmd/Shift-click or middle-click: the user wants a new tab/window,
   // not the in-page navigation. Real <a href> elements get that from the
   // browser natively; every handler just steps aside for these clicks.
@@ -2955,7 +2957,7 @@
     var activePanel = document.querySelector('.section-panel.active');
     var activeName = activePanel && activePanel.id.replace(/^section-/, '');
     if (activeName && activeName !== 'partido') state.partidoOrigen = activeName;
-    location.hash = 'partido/' + encodeURIComponent(era) + '/' + encodeURIComponent(jornada);
+    location.hash = 'partido/' + encEra_(era) + '/' + encodeURIComponent(jornada);
     renderPartido_(era, jornada);
     activateSection_('partido');
   }
@@ -3103,7 +3105,7 @@
         // Deliberately NOT going through irAPartido_ (would stomp
         // partidoOrigen with "perfil", still active at this moment).
         if (destino === 'partido' && state.partidoActualEra && state.partidoActualJornada) {
-          location.hash = 'partido/' + encodeURIComponent(state.partidoActualEra) + '/' + encodeURIComponent(state.partidoActualJornada);
+          location.hash = 'partido/' + encEra_(state.partidoActualEra) + '/' + encodeURIComponent(state.partidoActualJornada);
           renderPartido_(state.partidoActualEra, state.partidoActualJornada);
           activateSection_('partido');
           return;
@@ -3154,7 +3156,7 @@
   function buildHash_() {
     var section = document.body.dataset.section || 'inicio';
     var params = [];
-    function add(k, v) { params.push(k + '=' + encodeURIComponent(v)); }
+    function add(k, v) { params.push(k + '=' + encodeURIComponent(v).replace(/%2F/gi, '/')); }
     var path;
     if (section === 'perfil') {
       if (!state.perfilPlayerId) return state.perfilNoEncontrado ? 'jugador/' + encodeURIComponent(state.perfilNoEncontrado) : 'jugadores/actual';
@@ -3163,7 +3165,7 @@
       if (state.perfilGrafica !== 'GOL_AST') add('grafica', state.perfilGrafica);
     } else if (section === 'partido') {
       if (!state.partidoActualEra) return 'inicio';
-      path = 'partido/' + encodeURIComponent(state.partidoActualEra) + '/' + encodeURIComponent(state.partidoActualJornada);
+      path = 'partido/' + encEra_(state.partidoActualEra) + '/' + encodeURIComponent(state.partidoActualJornada);
     } else if (section === 'jugadores') {
       path = 'jugadores/' + (activeSubTab_('#jugadores-subnav', 'jtab') || 'actual');
     } else if (section === 'resultados') {
@@ -3840,6 +3842,13 @@
       ranges[stat] = { min: Math.min.apply(null, vals), max: Math.max.apply(null, vals) };
     });
 
+    // Seasons a stat was never tracked in (e.g. AST before 2022/23) get the striped "no data" cell, so they read differently from a real 0 or a blank on the roster.
+    var cubierto = {};
+    STATS_ORDER.forEach(function (stat) {
+      cubierto[stat] = {};
+      ((data.stats && data.stats[stat] && data.stats[stat].eras) || []).forEach(function (e) { cubierto[stat][e] = true; });
+    });
+
     refrescarCabeceraOrden_('perfil-stats-table', 'perfilStats');
     var erasOrden = ((data.seasons) || []).map(function (x) { return x.era; });
     var erasOrdenadas = ordenarFilas_(eras, ordenActual_('perfilStats'), function (era, col) {
@@ -3850,6 +3859,7 @@
     var rowsHtml = erasOrdenadas.map(function (era) {
       var cells = STATS_ORDER.map(function (stat) {
         var v = byEra[era][stat];
+        if ((v === null || v === undefined) && !cubierto[stat][era]) return '<td class="sin-cobertura" title="Sin datos de esta estadística en esta temporada" aria-label="Sin datos"></td>';
         var color = (v === null || v === undefined) ? null : scaleColor_(v, ranges[stat].min, ranges[stat].max, COLORS.greyCell, COLORS.scaleBest);
         return '<td class="val-strong"' + styleAttr_(color) + '>' + (v === null || v === undefined ? '' : esc(v)) + '</td>';
       }).join('');
