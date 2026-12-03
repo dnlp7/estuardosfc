@@ -2,9 +2,9 @@
  "note": "Written by scripts/add_mosaic.py (home-page mosaic). Not part of the nightly export.",
  "base": "https://media.estuardosfc.com",
  "folder": "mosaico",
- "era": "",
- "jornada": "",
- "date": "",
- "photos": 0,
- "version": 0
+ "era": "2026/27",
+ "jornada": "J21",
+ "date": "2026-11-29",
+ "photos": 5,
+ "version": 1796274901
 }
