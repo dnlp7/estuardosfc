@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T06:23:52.678Z",
+  "generatedAt": "2026-12-03T02:18:54.643Z",
   "currentEra": "2026/27",
   "erasOrder": [
     "2010/11",
@@ -2062,7 +2062,10 @@
       "nombreEstadisticas": "Beto López",
       "posicion": "MED",
       "debut": "2026",
-      "cumpleanos": null,
+      "cumpleanos": {
+        "mes": 1,
+        "dia": 19
+      },
       "instagram": null,
       "twitter": null,
       "dorsal": 8
