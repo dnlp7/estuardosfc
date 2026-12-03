@@ -1736,7 +1736,9 @@ main { flex: 1 0 auto; width: 100%; box-sizing: border-box; }
 }
 .volver-arriba:hover { text-decoration: underline; }
 .volver-arriba:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
-.footer-copy { margin: 0.9rem 0 0; font-size: 0.8rem; opacity: 0.75; }
+.footer-contacto { margin: 0 0 0.9rem; }
+.footer-meta { font-size: 0.8rem; }
+.footer-copy, .footer-meta .updated { opacity: 0.75; }
 .footer-line { margin: 0; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.25rem 0; }
 .footer-contacto a { color: var(--accent-light); text-decoration: none; }
 .footer-contacto a:hover, .footer-contacto a:focus-visible { text-decoration: underline; }
