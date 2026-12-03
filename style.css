@@ -875,22 +875,6 @@ body[data-section="partido"] .partido-nav-btn {
   border-color: var(--tema-acento, var(--white));
   color: var(--tema-texto-fondo, var(--white));
 }
-/* The site-wide footer sits directly on <body> too (a sibling of
-   <main>, below it) — same full-bleed background as everything else
-   on this page, so its own fixed-color text needs the same treatment.
-   .social-label ("@estuardosfc", normally --white per its own rule
-   further down) is the one that actually goes invisible on a light
-   Fondo; .updated ("Actualizado: ...", inherited from .site-footer's
-   own --muted-alt) is included too since that muted tone was tuned
-   for the static dark page, not an arbitrary themed one. The icons
-   themselves (.social-links) are untouched — Daniel's explicit call
-   from the very first version of this feature. */
-body[data-section="partido"] .site-footer {
-  color: var(--tema-texto-fondo, var(--muted-alt));
-}
-body[data-section="partido"] .social-label {
-  color: var(--tema-texto-fondo, var(--white));
-}
 #partido-content .partido-card {
   background: var(--tema-fondo, var(--bg));
   /* A darkened Acento (--tema-acento-oscuro, computed in app.js —
@@ -1745,7 +1729,28 @@ tbody tr:not(:last-child) td { border-bottom: 1px solid var(--border); }
   color: var(--white);
 }
 
-.site-footer { text-align: center; color: var(--muted-alt); font-size: 0.8rem; padding: 1rem; }
+/* Footer: a full-width black bar, same black as the main nav. Its colors are fixed (it no longer sits on the era-themed page background). */
+.site-footer { text-align: center; background: var(--black); color: var(--muted-alt); font-size: 0.85rem; padding: 1.5rem 1rem 1.6rem; }
+.site-footer .social-links { margin-bottom: 1rem; }
+/* Short pages (e.g. a profile that is not found): keep the footer bar at the bottom of the window instead of floating in the middle. Longer pages are unaffected. */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; width: 100%; box-sizing: border-box; }
+.volver-arriba {
+  display: block; margin: 0 auto 1.25rem; padding: 0.55rem 1rem; min-height: 40px;
+  background: none; border: none; border-radius: 8px; cursor: pointer;
+  color: var(--accent-light); font: inherit; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.02em;
+}
+.volver-arriba:hover { text-decoration: underline; }
+.volver-arriba:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
+.footer-copy { margin: 0.9rem 0 0; font-size: 0.8rem; opacity: 0.75; }
+.footer-line { margin: 0; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.25rem 0; }
+.footer-contacto a { color: var(--accent-light); text-decoration: none; }
+.footer-contacto a:hover, .footer-contacto a:focus-visible { text-decoration: underline; }
+.footer-line .updated:not(:empty)::before { content: "\00b7"; margin: 0 0.7rem; }
+@media (max-width: 640px) {
+  .footer-line { flex-direction: column; }
+  .footer-line .updated:not(:empty)::before { content: none; }
+}
 /* Inicio has its own social block inline in the page (see below) -
    the footer's copy of the same links would just be a duplicate
    directly beneath it, so it's hidden specifically on that section.
@@ -2064,8 +2069,6 @@ a.partido-link { color: inherit; }
    sheet uses, set on <body> by renderResultados). Every value keeps its
    original static color as fallback, so an era without a theme looks as
    before. The background image rule is shared with the match sheet above. */
-body[data-section="resultados"] .site-footer { color: var(--tema-texto-fondo, var(--muted-alt)); }
-body[data-section="resultados"] .social-label { color: var(--tema-texto-fondo, var(--white)); }
 #section-resultados .solid-box {
   background: var(--tema-fondo, var(--box-solid));
   color: var(--tema-texto-fondo, var(--white));

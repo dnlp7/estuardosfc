@@ -641,8 +641,10 @@
   }
 
   function init(data) {
-    document.getElementById('updated-at').textContent = data.generatedAt
-      ? 'Actualizado: ' + new Date(data.generatedAt).toLocaleString('es-MX')
+    // Footer: date of the last data export, always in Mexico City time so it reads the same for every visitor.
+    var actualizado = data.generatedAt ? new Date(data.generatedAt) : null;
+    document.getElementById('updated-at').textContent = actualizado && !isNaN(actualizado)
+      ? 'Actualizado: ' + new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'America/Mexico_City' }).format(actualizado)
       : '';
 
     // Kick off the field-marker image-existence probe as early as
@@ -655,6 +657,7 @@
     setupSections();
     setupMenuMovil_();
     setupScrollHints_();
+    setupVolverArriba_();
     setupOrdenTablas_();
     // Inicio is the site's default landing view — set here (not just in
     // index.html's static markup) so it's driven by the same single
@@ -2374,6 +2377,20 @@
   /** Phones: tables wider than the screen scroll sideways, but nothing says so. Adds a small
    * "Desliza..." caption under each of these tables while there is more to the right, and hides it
    * once scrolled to the end. The caption is only displayed on phones (see .scroll-hint in style.css). */
+  /** Footer "Volver arriba": scrolls to the top (smoothly, unless the visitor asked for reduced motion) and puts keyboard focus back at the top of the page. */
+  function setupVolverArriba_() {
+    var btn = document.getElementById('volver-arriba');
+    if (!btn) return;
+    var copy = document.getElementById('footer-copy');
+    if (copy) copy.textContent = '\u00a9 2010\u2013' + new Date().getFullYear() + ' Estuardos FC';
+    btn.addEventListener('click', function () {
+      var reducir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reducir ? 'auto' : 'smooth' });
+      var primero = document.querySelector('.site-badge-btn') || document.querySelector('.main-nav a, .main-nav button');
+      if (primero) primero.focus({ preventScroll: true });
+    });
+  }
+
   function setupScrollHints_() {
     ['team-balance-wrap', 'otras-rivales-wrap', 'otras-horarios-wrap'].forEach(function (id) {
       var wrap = document.getElementById(id);
