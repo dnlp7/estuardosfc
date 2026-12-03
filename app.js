@@ -10,6 +10,8 @@
   // Stage 11 match media: written by scripts/media_match.py and committed
   // with the site (NOT part of the nightly export, unlike the two above).
   var MEDIA_URL = 'media.json';
+  // Último Partido mosaic: written by scripts/add_mosaic.py, committed with the site.
+  var MOSAICO_URL = 'mosaic.json';
   var STAT_TITLES = {
     BALANCE: 'BALANCE',
     GOL: 'GOLES ANOTADOS',
@@ -669,6 +671,7 @@
     // — that's the one case where landing on Inicio would be wrong.
     activateSection_('inicio');
     setupInicio_();
+    fetchMosaico_();
     renderUltimoPartido_();
     renderProximoPartido_();
     renderVideosInicio_();
@@ -2024,6 +2027,7 @@
       '</div>' +
       '<a href="' + esc(hrefPartido_(data.currentSeason.era, m.jornada)) + '" data-partido="' + esc(data.currentSeason.era) + '::' + esc(m.jornada) + '" class="partido-ver-todos" id="ultimo-partido-ver-todos">Ver ficha completa del partido →</a>';
     card.innerHTML = html;
+    insertMosaico_(card, data.currentSeason.era, m);
     // The link is a plain data-partido anchor: the site-wide delegated
     // handler opens the match sheet (and sets Volver to come back here).
   }
@@ -2676,6 +2680,101 @@
     el.style.setProperty('--tema-texto-fondo', pickContrastText_(tema.fondo, tema.textoClaro, tema.textoOscuro) || '');
     el.style.setProperty('--tema-texto-acento', pickContrastText_(tema.acento, tema.textoClaro, tema.textoOscuro) || '');
     el.style.setProperty('--tema-texto-secundario', pickContrastText_(tema.secundario, tema.textoClaro, tema.textoOscuro) || '');
+  }
+
+  // ---------------- Último Partido mosaic (Inicio) ----------------
+  // A hand-picked photo mosaic across the top of the Último Partido card.
+  // Photos live in the bucket's fixed folder <base>/<folder>/01.jpg..05.jpg
+  // (scripts/add_mosaic.py resizes and uploads them and writes mosaic.json,
+  // which also says WHICH match they belong to). The browser can't list a
+  // bucket, so mosaic.json's `photos` count decides the layout:
+  //   5+ photos -> big photo (01) + 4 irregular pieces (02/03 top, 04/05 bottom)
+  //   2-4       -> two halves split by the same diagonal (01 and 02)
+  //   1         -> that photo across the whole banner
+  //   0         -> nothing at all (the card looks exactly as before)
+  // The mosaic only shows while its match is the one this card displays, so
+  // a new match never gets the previous match's photos. Any image that fails
+  // to load removes the whole banner (no broken-image icons).
+  // Shape coordinates are % of the banner (x, y). KEEP IN SYNC with
+  // scripts/add_mosaic.py (it crops each photo to its piece's bounding box).
+  var MOSAICO_FORMAS_ = {
+    cinco: {
+      piezas: [
+        [[0, 0], [51, 0], [49, 100], [0, 100]],
+        [[51, 0], [77, 0], [74.75, 56.19], [50, 50.05]],
+        [[77, 0], [100, 0], [100, 54], [75.23, 44.29]],
+        [[50, 50.05], [74.75, 56.19], [73, 100], [49, 100]],
+        [[75.23, 44.29], [100, 54], [100, 100], [73, 100]]
+      ],
+      lineas: [[51, 0, 49, 100], [77, 0, 73, 100], [50, 50.05, 74.75, 56.19], [75.23, 44.29, 100, 54]]
+    },
+    dos: {
+      piezas: [
+        [[0, 0], [51, 0], [49, 100], [0, 100]],
+        [[51, 0], [100, 0], [100, 100], [49, 100]]
+      ],
+      lineas: [[51, 0, 49, 100]]
+    },
+    uno: { piezas: [[[0, 0], [100, 0], [100, 100], [0, 100]]], lineas: [] }
+  };
+
+  function fetchMosaico_() {
+    if (!state.mosaicoPromise) {
+      state.mosaicoPromise = fetch(MOSAICO_URL, { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).catch(function (err) {
+        console.warn('mosaic.json no disponible', err);
+        return { photos: 0 };
+      }).then(function (mz) {
+        state.mosaico = mz;
+        return mz;
+      });
+    }
+    return state.mosaicoPromise;
+  }
+
+  function mosaicoHtml_(mz) {
+    var n = Math.min(5, Math.max(0, parseInt(mz.photos, 10) || 0));
+    if (!n || !mz.base || !mz.folder) return '';
+    var forma = MOSAICO_FORMAS_[n >= 5 ? 'cinco' : n >= 2 ? 'dos' : 'uno'];
+    var r = function (v) { return Math.round(v * 100) / 100; };
+    var html = '<div class="mosaico" role="img" aria-label="Fotos del partido">';
+    forma.piezas.forEach(function (poly, i) {
+      var xs = poly.map(function (p) { return p[0]; });
+      var ys = poly.map(function (p) { return p[1]; });
+      var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+      var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+      var src = mz.base + '/' + mz.folder + '/' + ('0' + (i + 1)).slice(-2) + '.jpg' + (mz.version ? '?v=' + encodeURIComponent(mz.version) : '');
+      html += '<div class="mosaico-pieza" style="clip-path:polygon(' +
+        poly.map(function (p) { return r(p[0]) + '% ' + r(p[1]) + '%'; }).join(',') + ')">' +
+        '<img src="' + esc(src) + '" alt="" decoding="async"' + (i === 0 ? ' fetchpriority="high"' : '') +
+        ' style="left:' + r(x0) + '%;top:' + r(y0) + '%;width:' + r(x1 - x0) + '%;height:' + r(y1 - y0) + '%"></div>';
+    });
+    if (forma.lineas.length) {
+      html += '<svg class="mosaico-lineas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+        forma.lineas.map(function (l) { return '<line x1="' + l[0] + '" y1="' + l[1] + '" x2="' + l[2] + '" y2="' + l[3] + '"/>'; }).join('') +
+        '</svg>';
+    }
+    return html + '</div>';
+  }
+
+  /** Puts the mosaic at the top of the Último Partido card when it belongs
+   * to the match the card shows (same era + jornada + date). Safe to call on
+   * every re-render of the card: it never adds a second banner. */
+  function insertMosaico_(card, era, m) {
+    var put = function (mz) {
+      if (!card.isConnected || card.querySelector('.mosaico')) return;
+      if (!mz || mz.era !== era || mz.jornada !== m.jornada || !mz.date || mz.date !== m.fecha) return;
+      var html = mosaicoHtml_(mz);
+      if (!html) return;
+      card.insertAdjacentHTML('afterbegin', html);
+      var box = card.querySelector('.mosaico');
+      Array.prototype.forEach.call(box.querySelectorAll('img'), function (img) {
+        img.addEventListener('error', function () { if (box.parentNode) box.parentNode.removeChild(box); }, { once: true });
+      });
+    };
+    if (state.mosaico) put(state.mosaico); else fetchMosaico_().then(put);
   }
 
   // ---------------- Match media (Stage 11) ----------------

@@ -627,14 +627,23 @@ main.wide { max-width: 1400px; }
    is still the main event, this is just a way out of it. */
 .partido-ver-todos {
   display: block;
-  text-align: right;
-  margin-top: 1.25rem;
-  color: var(--accent-light);
-  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 1.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--tema-acento, var(--accent-light));
+  color: var(--tema-acento, var(--accent-light));
+  font-size: 0.95rem;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
 }
-.partido-ver-todos:hover { text-decoration: underline; }
+.partido-ver-todos:hover,
+.partido-ver-todos:focus-visible {
+  background-color: var(--tema-acento, var(--accent-light));
+  color: var(--tema-texto-acento, #fff);
+}
 
 /* Grid (not flex-wrap) - see .insignias-grid above for why: fills the
    row edge-to-edge instead of leaving wasted space when a lineup or
@@ -2452,7 +2461,7 @@ table th.sortable.sort-narrow .sort-arrow {
   .inicio-social-links a, .social-links a, .era-link { position: relative; }
   .inicio-social-links a::after, .social-links a::after { content: ''; position: absolute; inset: -6px; }
   .era-link::after { content: ''; position: absolute; inset: -14px -8px; }
-  .partido-ver-todos { padding: 0.75rem 0; margin-top: 0.5rem; }
+  .partido-ver-todos { padding: 0.95rem 1rem; margin-top: 1rem; }
 }
 
 /* Main nav, narrow tablets / large phones in landscape (641-760px): six text items need a little less padding to fit without a sideways scroll. */
@@ -2491,3 +2500,21 @@ table th.sortable.sort-narrow .sort-arrow {
 .vid-row-d { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
 .vid-row:hover .vid-row-t { color: var(--accent-light); }
 .vid-canal { display: block; text-align: center; margin-top: 0.3rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--accent-light) 25%, transparent); color: var(--accent-light); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
+
+/* Último Partido mosaic (Inicio): hand-picked photos across the top of the card.
+   Pieces are clip-path polygons in % of the banner (see MOSAICO_FORMAS_ in app.js);
+   the dividers are an SVG overlay in the era's own divider color, which is also the
+   banner's background so no empty area can ever show. The banner scales with the
+   card (same shape on phones); it only exists when mosaic.json matches the card's match. */
+.mosaico {
+  position: relative;
+  margin: -1.5rem -1.5rem 1.25rem;
+  aspect-ratio: 956 / 250;
+  overflow: hidden;
+  background: var(--tema-divider, #030f11);
+}
+.mosaico-pieza { position: absolute; inset: 0; }
+.mosaico-pieza img { position: absolute; object-fit: cover; display: block; }
+.mosaico-lineas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mosaico-lineas line { stroke: var(--tema-divider, #030f11); stroke-width: 4; vector-effect: non-scaling-stroke; }
+@media (max-width: 640px) { .mosaico-lineas line { stroke-width: 3; } }
