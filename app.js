@@ -2785,7 +2785,7 @@
   // preview (3x3 mosaic + one card per video); clicking anything opens a
   // full-screen viewer (#media-visor). A missing/failed media.json just
   // means "no media" everywhere -- the match sheet itself still renders.
-  var MEDIA_MOSAICO_ = 9;
+  var MEDIA_MOSAICO_ = 7; // photo 1 (large) + 2 rows of 3; the 7th tile carries the "+N"
 
   function fetchMedia_() {
     if (!state.mediaPromise) {
@@ -2843,8 +2843,8 @@
     if (vids.length) {
       videosHtml = '<div class="media-videos">' + vids.map(function (v, k) {
         var dur = mediaDuracion_(v.duration);
-        return '<button type="button" class="media-video" data-media-video="' + k + '">' +
-          '<span class="media-video-img"><img src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/mqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="media-play" aria-hidden="true"></span>' +
+        return '<button type="button" class="media-video' + (k === 0 ? ' media-video-grande' : '') + '" data-media-video="' + k + '">' +
+          '<span class="media-video-img"><img src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/' + (k === 0 ? 'hqdefault' : 'mqdefault') + '.jpg" alt="" loading="lazy" decoding="async"><span class="media-play" aria-hidden="true"></span>' +
             (dur ? '<span class="media-video-dur">' + dur + '</span>' : '') + '</span>' +
           '<span class="media-video-titulo">' + esc(v.title || ('Video ' + (k + 1))) + '</span>' +
         '</button>';
@@ -2858,9 +2858,9 @@
       var tiles = '';
       for (var i = 1; i <= nFotos; i++) {
         var esMas = (i === MEDIA_MOSAICO_ && nFotos > MEDIA_MOSAICO_);
-        tiles += '<button type="button" class="media-tile' + (i > MEDIA_MOSAICO_ ? ' media-tile-extra' : '') + '" data-media-foto="' + i + '"' +
+        tiles += '<button type="button" class="media-tile' + (i === 1 ? ' media-tile-grande' : '') + (i > MEDIA_MOSAICO_ ? ' media-tile-extra' : '') + '" data-media-foto="' + i + '"' +
             (esMas ? ' data-media-expandir="1"' : '') + ' aria-label="' + (esMas ? 'Mostrar las ' + nFotos + ' fotos' : 'Ver foto ' + i + ' de ' + nFotos) + '">' +
-          '<img src="' + esc(mediaFotoUrl_(media, p, i, true)) + '" alt="" loading="lazy" decoding="async">' +
+          '<img src="' + esc(mediaFotoUrl_(media, p, i, i !== 1)) + '" alt="" loading="lazy" decoding="async">' +
           (esMas ? '<span class="media-tile-mas">+' + (nFotos - MEDIA_MOSAICO_ + 1) + '</span>' : '') +
         '</button>';
       }
