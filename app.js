@@ -671,6 +671,7 @@
     setupInicio_();
     renderUltimoPartido_();
     renderProximoPartido_();
+    renderVideosInicio_();
     renderPartidosContador_();
     setupTabs();
     setupJugadoresTabs_();
@@ -1664,6 +1665,7 @@
       // of visibility too.
       renderUltimoPartido_();
       renderProximoPartido_();
+      renderVideosInicio_();
       // The match sheet, by contrast, is re-rendered from scratch on every
       // entry (see the renderPartido_ call sites), so it can't go stale
       // while hidden — and renderPartido_ has visible side effects
@@ -2069,6 +2071,44 @@
         '<div class="partidos-desde">Desde 18/JUL/2010</div>';
       el.hidden = false;
     }).catch(function () { /* counter simply stays hidden */ });
+  }
+
+  // ---------------- Inicio: Videos ----------------
+  // Latest uploads of the YouTube channel (data.json "videos", written by
+  // the nightly export). The first one is shown large, the rest as a list;
+  // clicking any of them opens the same full-screen viewer as the match
+  // sheet. The block stays hidden when the export has no videos.
+  function renderVideosInicio_() {
+    var card = document.getElementById('videos-card');
+    var list = state.data && state.data.videos;
+    if (!card) return;
+    if (!list || !list.length) { card.hidden = true; return; }
+    var fmt = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'America/Mexico_City' });
+    function fecha(v) { var d = new Date(v.published); return isNaN(d) ? '' : fmt.format(d); }
+    function nombre(v) { return String(v.title || '').replace(/^ATS\d+\s+/, ''); }
+    function thumb(v) { return 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg'; }
+    var f = list[0];
+    card.innerHTML = '<h3 class="partido-titulo">Videos</h3>' +
+      '<button type="button" class="vid-feat" data-video-idx="0" aria-label="Reproducir: ' + esc(nombre(f)) + '">' +
+        '<img src="' + esc(thumb(f)) + '" alt="" loading="lazy"><span class="vid-play"><span></span></span></button>' +
+      '<div class="vid-info"><div class="vid-titulo">' + esc(nombre(f)) + '</div><div class="vid-fecha">' + esc(fecha(f)) + '</div></div>' +
+      list.slice(1).map(function (v, i) {
+        return '<button type="button" class="vid-row" data-video-idx="' + (i + 1) + '" aria-label="Reproducir: ' + esc(nombre(v)) + '">' +
+          '<span class="vid-row-thumb"><img src="' + esc(thumb(v)) + '" alt="" loading="lazy"></span>' +
+          '<span><span class="vid-row-t">' + esc(nombre(v)) + '</span><span class="vid-row-d">' + esc(fecha(v)) + '</span></span></button>';
+      }).join('') +
+      '<a class="vid-canal" href="https://www.youtube.com/@estuardosfc" target="_blank" rel="noopener noreferrer">Ver canal en YouTube &rarr;</a>';
+    card.hidden = false;
+    if (!card.dataset.bound) {
+      card.dataset.bound = '1';
+      card.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-video-idx]');
+        var videos = state.data && state.data.videos;
+        if (!b || !videos) return;
+        state.partidoMedia = { media: {}, p: { photos: 0, videos: videos } };
+        abrirVisor_('video', Number(b.dataset.videoIdx));
+      });
+    }
   }
 
   function renderProximoPartido_() {

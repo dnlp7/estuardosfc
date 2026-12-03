@@ -2471,3 +2471,23 @@ table th.sortable.sort-narrow .sort-arrow {
   .lideres-table th, .lideres-table td { padding: 0.5rem; }
   .lider-nombres { flex-direction: column; gap: 0.5rem; }
 }
+
+/* Inicio: Videos block (latest channel uploads): one large video, then a plain list. */
+#videos-card[hidden] { display: none; }
+.vid-feat { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: #000; cursor: pointer; border: 0; padding: 0; width: 100%; }
+.vid-feat img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vid-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.vid-play span { width: 56px; height: 56px; border-radius: 50%; background: rgba(0, 0, 0, 0.65); border: 2px solid #fff; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+.vid-feat:hover .vid-play span { background: var(--accent-light); }
+.vid-play span::after { content: ""; border-left: 16px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
+.vid-info { margin: 0.7rem 0 1rem; }
+.vid-titulo { font-weight: 700; font-size: 1rem; line-height: 1.25; color: var(--white); }
+.vid-fecha { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+.vid-row { display: flex; gap: 0.9rem; align-items: center; padding: 0.75rem 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--accent-light) 25%, transparent); cursor: pointer; background: none; width: 100%; text-align: left; color: inherit; font: inherit; }
+.vid-row-thumb { width: 128px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; flex: none; background: #000; position: relative; }
+.vid-row-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vid-row-thumb::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-40%, -50%); border-left: 12px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent; filter: drop-shadow(0 0 3px #000); }
+.vid-row-t { display: block; font-weight: 700; font-size: 0.9rem; line-height: 1.25; color: var(--white); }
+.vid-row-d { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+.vid-row:hover .vid-row-t { color: var(--accent-light); }
+.vid-canal { display: block; text-align: center; margin-top: 0.3rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--accent-light) 25%, transparent); color: var(--accent-light); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
