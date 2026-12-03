@@ -4404,7 +4404,7 @@
     });
     var ordenBtn = document.getElementById('orden-recientes-btn');
     if (ordenBtn) {
-      ordenBtn.hidden = state.teamView !== 'resultados';
+      ordenBtn.hidden = false; // the Fecha order applies to both Resultados and Alineaciones
       // The arrow points the way the list is sorted: up = oldest first, down = newest first.
       var etiquetaOrden = 'Ordenar por fecha: ' + (state.teamRecientes ? 'más recientes primero' : 'más antiguos primero');
       ordenBtn.dataset.dir = state.teamRecientes ? 'desc' : 'asc';
@@ -4636,7 +4636,7 @@
     state.temporadaActual = season;
     var list = document.getElementById('matches-wrap');
     var matches = season.matches || []; // chronological order: J1 first
-    var ordenados = state.teamRecientes ? matches.slice().reverse() : matches; // only the Resultados list follows the toggle
+    var ordenados = state.teamRecientes ? matches.slice().reverse() : matches; // Resultados and Alineaciones both follow the toggle
     if (!matches.length) {
       list.innerHTML = '<p class="detail-message">Sin partidos jugados todavía.</p>';
     } else {
@@ -4666,7 +4666,7 @@
 
     var seasonMeta = ((state.data && state.data.seasons) || []).filter(function (s) { return s.era === season.era; })[0];
     state.teamEraHasTxJ = seasonMeta ? !!seasonMeta.hasTxJ : true;
-    document.getElementById('alineaciones-wrap').innerHTML = alineacionesHtml_(matches, season.era);
+    document.getElementById('alineaciones-wrap').innerHTML = alineacionesHtml_(ordenados, season.era);
     applyTemporadaView_();
 
     renderSeasonGoalsChart_(matches);
