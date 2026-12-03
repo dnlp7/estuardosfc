@@ -41,6 +41,8 @@
     teamEra: '',             // Resultados page's season dropdown (set to the current era in populateTeamEraFilter) — independent of "era" above (Individuales)
     teamView: 'resultados',
     teamRecientes: false,     // Resultados list newest-first ("Más recientes primero" toggle; #resultados?orden=recientes)
+    lideresStat: 'GOL',       // Líderes page: stat shown in both tables (#estadisticas/lideres?stat=)
+    lideresRows: { torneo: null, anio: null }, // rows last built for each Líderes table
     sorts: {},                // per-table sort choice {col, dir}, by table key (see SORT_DEFAULTS_); missing = that table's default
     matchDetailLast: null,    // detail block last drawn by renderMatchDetailLeaderboard, so a header click can redraw without refetching
     teamBalanceRows: null,    // rows last drawn in the Equipo all-seasons balance table
@@ -3101,6 +3103,7 @@
 
   function setupPerfil() {
     setupPerfilStatSelector_();
+    setupLideresSelectors_();
     setupPerfilGraficaSelector_();
     wirePlantelGridClicks_('plantel-grid');
     wirePlantelGridClicks_('plantel-grid-ex');
@@ -3145,6 +3148,7 @@
   //   #resultados[?era=<era>&vista=alineaciones]   (era omitted = current season)
   //   #estadisticas/equipo
   //   #estadisticas/individuales[?stat=GOL&era=<era>&detalle=1&q=<texto>]
+  //   #estadisticas/lideres[?stat=AST]
   //   #estadisticas/records        #estadisticas/otras
   //   #jugador/<id>[?stat=GOL&grafica=PA_PI]
   //   #partido/<era>/<jornada>
@@ -3198,6 +3202,8 @@
         if (state.era !== '__all__') add('era', state.era);
         if (state.detail) add('detalle', '1');
         if (state.search) add('q', state.search);
+      } else if (tab === 'lideres') {
+        if (state.lideresStat !== 'GOL') add('stat', state.lideresStat);
       }
     } else if (section === 'historia') {
       path = 'historia';
@@ -3353,6 +3359,10 @@
         activateEstadisticasTab_(tab);
         renderLeaderboard();
       } else {
+        if (tab === 'lideres') {
+          var lStat = /^(GOL|AST|PA|PI)$/.test(p.stat || '') ? p.stat : 'GOL';
+          if (lStat !== state.lideresStat) { state.lideresStat = lStat; renderLideresBoxes_(); }
+        }
         activateEstadisticasTab_(tab);
       }
     } else if (seg0 === 'inicio' || SECTION_HASHES_.indexOf(seg0) !== -1) {
@@ -5484,15 +5494,14 @@
 
   // ---------------- Líderes ----------------
 
-  /** Cell content for one leaders list: every tied leader stacked
-   * (icon, name linking to the profile, total). Empty -> em dash. */
-  function liderCellHtml_(leaders) {
-    if (!leaders || !leaders.length) return '<span class="lider-vacio">—</span>';
-    return leaders.map(function (l) {
+  /** Leader names for one stat: every tied leader side by side (icon +
+   * name linking to the profile); the shared total is shown once, in its
+   * own column. */
+  function liderNombresHtml_(leaders) {
+    return '<div class="lider-nombres">' + leaders.map(function (l) {
       return '<a class="lider-row jugador-link" href="' + esc(hrefPerfil_(l.playerId)) + '" data-jugador-id="' + esc(l.playerId) + '">' +
-        '<span class="lider-nombre">' + jugadorIconoHtml_(l.playerId) + esc(l.nombre) + '</span>' +
-        '<span class="lider-total">' + esc(l.total) + '</span></a>';
-    }).join('');
+        '<span class="lider-nombre">' + jugadorIconoHtml_(l.playerId) + esc(l.nombre) + '</span></a>';
+    }).join('') + '</div>';
   }
 
   /** Max-total player(s) of one map {playerId: total}; ties all kept
@@ -5506,16 +5515,44 @@
       .sort(function (a, b) { return String(a.nombre).localeCompare(String(b.nombre)); });
   }
 
-  function lideresTableHtml_(tableId, labelHeader, rows) {
-    var thead = '<tr><th>' + labelHeader + '</th>' + STATS_ORDER.map(function (st) {
-      return '<th>' + esc(STAT_TITLES[st] || st) + statRangeBtnHtml_(st) + '</th>';
-    }).join('') + '</tr>';
-    document.querySelector('#' + tableId + ' thead').innerHTML = thead;
-    document.querySelector('#' + tableId + ' tbody').innerHTML = rows.map(function (r) {
-      return '<tr><td class="val-strong lider-periodo">' + r.labelHtml + '</td>' + STATS_ORDER.map(function (st) {
-        return '<td class="lider-celda">' + liderCellHtml_(r.leaders[st]) + '</td>';
-      }).join('') + '</tr>';
+  /** One Líderes box's body: stat selector, stat title (with its era-range
+   * icon) and a Total/Líder table of the selected stat. Periods where that
+   * stat has no leader (AST before 2022/23, for example) are left out. */
+  function renderLideresBox_(key, labelHeader) {
+    var rows = state.lideresRows[key];
+    var host = document.getElementById('lideres-' + key + '-body');
+    if (!rows || !host) return;
+    var stat = state.lideresStat;
+    var selector = '<div class="stat-selector lideres-stat-selector">' + STATS_ORDER.map(function (st) {
+      return '<button type="button" class="stat-btn' + (st === stat ? ' active' : '') + '" data-stat="' + st + '">' + st + '</button>';
+    }).join('') + '</div>';
+    var body = rows.filter(function (r) { return r.leaders[stat] && r.leaders[stat].length; }).map(function (r) {
+      var leaders = r.leaders[stat];
+      return '<tr><td class="val-strong lider-periodo">' + r.labelHtml + '</td>' +
+        '<td class="lider-celda-total"><span class="lider-total">' + esc(leaders[0].total) + '</span></td>' +
+        '<td class="lider-celda">' + liderNombresHtml_(leaders) + '</td></tr>';
     }).join('');
+    host.innerHTML = selector +
+      '<h4 class="lideres-stat-title">' + esc(STAT_TITLES[stat] || stat) + statRangeBtnHtml_(stat) + '</h4>' +
+      '<div class="table-wrap lideres-wrap"><table class="lideres-table">' +
+      '<thead><tr><th>' + labelHeader + '</th><th>Total</th><th>Líder</th></tr></thead><tbody>' + body + '</tbody></table></div>';
+  }
+
+  function renderLideresBoxes_() {
+    renderLideresBox_('torneo', 'Torneo');
+    renderLideresBox_('anio', 'Año');
+  }
+
+  function setupLideresSelectors_() {
+    var tab = document.getElementById('tab-lideres');
+    if (!tab) return;
+    tab.addEventListener('click', function (e) {
+      var btn = e.target.closest('.lideres-stat-selector .stat-btn');
+      if (!btn) return;
+      state.lideresStat = btn.dataset.stat;
+      renderLideresBoxes_();
+      syncHash_(true);
+    });
   }
 
   /** Por torneo: straight from data.stats[stat].players[].byEra — no fetch. */
@@ -5541,7 +5578,8 @@
         leaders: leaders
       };
     });
-    lideresTableHtml_('lideres-torneo-table', 'Torneo', rows);
+    state.lideresRows.torneo = rows;
+    renderLideresBox_('torneo', 'Torneo');
   }
 
   /** Por año: every match counts toward the calendar year of its own
@@ -5586,7 +5624,8 @@
       STATS_ORDER.forEach(function (stat) { leaders[stat] = topLeaders_(years[year][stat] || {}, nombres); });
       return { labelHtml: esc(year) + (year === currentYear ? '<span class="lider-encurso">En curso</span>' : ''), leaders: leaders };
     });
-    lideresTableHtml_('lideres-anio-table', 'Año', rows);
+    state.lideresRows.anio = rows;
+    renderLideresBox_('anio', 'Año');
   }
 
   /** Torneos Participados: top 10 by number of seasons (eras) a player

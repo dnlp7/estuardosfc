@@ -2170,13 +2170,16 @@ body[data-section="resultados"] .partido-nav-btn { border-color: var(--tema-acen
 /* Líderes tab — same grid language as the Individuales/Equipo tables (flat header + cell greys, thick black grid), no color grading. */
 #tab-lideres .solid-box > h3 { text-align: left; }
 .lideres-wrap { overflow-x: auto; border: none; border-radius: 0; background: transparent; }
-.lideres-table { width: 100%; min-width: 36rem; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
-.lideres-table th:first-child, .lideres-table td:first-child { width: 5rem; }
+.lideres-stat-selector { margin-bottom: 1rem; }
+.lideres-stat-title { margin: 0 0 0.6rem; color: var(--accent-light); text-transform: uppercase; letter-spacing: 0.06em; }
+.lideres-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.lideres-table th:first-child, .lideres-table td:first-child { width: 6rem; }
+.lideres-table th:nth-child(2), .lideres-table td:nth-child(2) { width: 4rem; }
 .lideres-table th, .lideres-table td {
   border-bottom: 2px solid var(--black);
-  padding: 0.5rem 0.75rem 1.6rem;
+  padding: 0.55rem 0.75rem;
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
   white-space: normal;
 }
 .lideres-table thead th {
@@ -2184,16 +2187,18 @@ body[data-section="resultados"] .partido-nav-btn { border-color: var(--tema-acen
   color: var(--muted);
   font-size: 0.75rem;
   text-transform: uppercase;
-  padding-bottom: 0.5rem;
-  vertical-align: middle;
 }
 .lideres-table tbody td { background: var(--grey-header); }
 .lideres-table tbody tr:hover td { background: var(--grey-header); }
 .lideres-table .lider-periodo { font-weight: 700; }
+.lideres-table .lider-celda-total { font-size: 1.05rem; }
 .lider-encurso { display: block; font-size: 0.65rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.15rem; }
-.lider-row { display: flex; align-items: center; justify-content: flex-start; gap: 0.6rem; color: inherit; text-decoration: none; padding: 0.15rem 0; }
-.lider-row + .lider-row { border-top: 1px solid var(--black); }
-.lider-nombre { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--white); }
+/* Tied leaders sit side by side: a small gap between a player's icon and
+   their own name, a clearly larger one between one player and the next. */
+.lider-nombres { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; }
+.lider-row { display: inline-flex; align-items: center; color: inherit; text-decoration: none; }
+.lider-nombre { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--white); }
+.lider-nombre .jugador-icono { margin: 0; }
 .lider-total { color: var(--accent-light); font-weight: 700; }
 .lider-vacio { color: var(--muted); }
 
@@ -2457,4 +2462,12 @@ table th.sortable.sort-narrow .sort-arrow {
 /* Phones: with the round home icon gone, the menu button fills the bar (current page on the left, hamburger on the right). */
 @media (max-width: 640px) {
   .menu-toggle { width: 100%; margin-left: 0; display: flex; justify-content: space-between; align-items: center; }
+}
+
+/* Líderes tables on phones: narrower period/total columns, tied leaders one per line. */
+@media (max-width: 640px) {
+  .lideres-table th:first-child, .lideres-table td:first-child { width: 5rem; }
+  .lideres-table th:nth-child(2), .lideres-table td:nth-child(2) { width: 3.2rem; }
+  .lideres-table th, .lideres-table td { padding: 0.5rem; }
+  .lider-nombres { flex-direction: column; gap: 0.5rem; }
 }
