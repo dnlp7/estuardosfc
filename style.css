@@ -2417,3 +2417,36 @@ table th.sortable.sort-narrow .sort-arrow {
 #perfil-stats-table td.sin-cobertura {
   background: repeating-linear-gradient(45deg, var(--void) 0 5px, #14171a 5px 6px);
 }
+
+/* ---- Player-card chips: alignment (all widths) ----
+   The ball icon, the "A" and the count are centered on one line (line-height 1, so the
+   inherited 1.5 no longer pushes the number off the icon's center). Overall chip height is kept. */
+.jugador-card-badge { line-height: 1; padding: 0.22rem 0.4rem; }
+.jugador-card-badge-count { line-height: 1; font-variant-numeric: tabular-nums; }
+.jugador-card-badge-balon { flex: none; }
+/* Measured on the rendered chip: the digit's ink sits ~0.11em above the ball icon's center, so the count is nudged down to match;
+   the assist chip ("A" + count, both text) shares one baseline instead. */
+.jugador-card-badge-gol .jugador-card-badge-count { transform: translateY(0.11em); }
+.jugador-card-badge-ast { align-items: baseline; }
+
+/* ---- Desktop only: slightly larger chip text and names (phones keep the compact sizes) ---- */
+@media (min-width: 641px) {
+  .jugador-card-nombre { font-size: 12.5px; }
+  .jugador-card-capitan { font-size: 12px; }
+  .jugador-card-pos { font-size: 11px; padding: 0.12rem 0.45rem; }
+  .jugador-card-badge { font-size: 11.5px; padding: 0.2rem 0.45rem; gap: 0.2rem; }
+  .jugador-card-badge-count { font-size: 11.5px; }
+  .jugador-card-badge-balon { width: 12px; height: 12px; }
+}
+
+/* ---- Touch devices and phones: larger controls / tap areas ---- */
+@media (pointer: coarse), (max-width: 640px) {
+  .sub-nav .tab-btn { min-height: 44px; display: inline-flex; align-items: center; }
+  #section-estadisticas select, #section-resultados select { min-height: 44px; }
+  .stat-range-btn { width: 22px; height: 22px; font-size: 15px; }
+  /* Invisible extra tap area: nothing looks different. */
+  .inicio-social-links a, .social-links a, .era-link { position: relative; }
+  .inicio-social-links a::after, .social-links a::after { content: ''; position: absolute; inset: -6px; }
+  .era-link::after { content: ''; position: absolute; inset: -14px -8px; }
+  .partido-ver-todos { padding: 0.75rem 0; margin-top: 0.5rem; }
+}
