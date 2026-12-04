@@ -2093,6 +2093,10 @@ a.partido-link { color: inherit; }
   border-color: var(--tema-acento, var(--accent-light));
   color: var(--tema-texto-acento, var(--black));
 }
+/* "Fecha" sort control: follows the era theme (text color, accent on hover). */
+#section-resultados .orden-btn { color: color-mix(in srgb, var(--tema-texto-fondo, var(--muted-alt)) 70%, transparent); }
+#section-resultados .orden-btn:hover,
+#section-resultados .orden-btn:focus-visible { color: var(--tema-acento, var(--white)); }
 /* Alineaciones view: matchday marker, formation and penales text follow the era theme too. */
 #section-resultados .alineacion-match-header .jornada-cell { color: var(--tema-acento, var(--accent-light)); }
 #section-resultados .alineacion-formacion,
