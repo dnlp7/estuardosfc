@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T06:23:19.641Z",
+  "generatedAt": "2026-12-13T06:23:20.058Z",
   "currentEra": "2026/27",
   "erasOrder": [
     "2010/11",
@@ -8141,7 +8141,15 @@
       "dif": -19,
       "pts": 25
     },
-    "proximo": null
+    "proximo": {
+      "jornada": "J23",
+      "cancha": 2,
+      "fecha": "2026-12-13",
+      "hora": "9:30",
+      "rival": "MARSELLA",
+      "rivalBg": "#262626",
+      "rivalText": "#ffffff"
+    }
   },
   "detail": {
     "era": "2026/27",
