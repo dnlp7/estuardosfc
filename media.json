@@ -3195,6 +3195,21 @@
     }
    ],
    "version": 1796602619
+  },
+  {
+   "era": "2026/27",
+   "jornada": "J23",
+   "date": "2026-12-13",
+   "folder": "2026-27_J23_2026-12-13",
+   "photos": 25,
+   "videos": [
+    {
+     "id": "hOI4BTci65Q",
+     "title": "ATS2 J23 Estuardos vs Marsella",
+     "duration": 1606
+    }
+   ],
+   "version": 1797643645
   }
  ]
 }
